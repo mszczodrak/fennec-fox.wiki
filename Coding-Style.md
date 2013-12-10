@@ -35,13 +35,14 @@ provides interface <interface_name>;
 
 implementation {
 
-command ... {
-
+command error_t ... {
+        ...
+        return SUCCESS;
 }
 ...
 
 event ... {
-
+        ...
 }
 
 }
