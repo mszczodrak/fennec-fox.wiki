@@ -1,6 +1,8 @@
 Fennec Fox does not force any specific coding style. 
 
-However, the existing code follows [TinyOS Coding and Naming Recommendations](http://www.tinyos.net/tinyos-2.1.0/doc/html/tep3.html) with the exception to code indentation, we use TAB (8 characters) and follow [Linux Coding Style](https://www.kernel.org/doc/Documentation/CodingStyle). 
+However, the existing code follows [TinyOS Coding and Naming Recommendations](http://www.tinyos.net/tinyos-2.1.0/doc/html/tep3.html) with the exception to code indentation. 
+
+We use TAB (8 characters) and follow [Linux Coding Style](https://www.kernel.org/doc/Documentation/CodingStyle). 
 
 Then we add the following indentation exception: 
 
