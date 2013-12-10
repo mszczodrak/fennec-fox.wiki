@@ -4,10 +4,11 @@ However, the existing code follows [TinyOS Coding and Naming Recommendations](ht
 
 Then we add the following indentation exception: 
 
-NesC configuration, module, generic, and implementation keywords do not increase indentation.
+**NesC _configuration_, _module_, _generic_, and _implementation_ keywords do not increase indentation.**
 
 That means, for nesC configurations the following style is used:
 
+```
 configuration <configuration_name>C {
 provides interface <interface_name>;
 
@@ -21,9 +22,11 @@ components <configuration_name>P;
 ...
 
 }
+```
 
 and for nesC modules, the following style is used:
 
+```
 module <module_name>C {
 provides interface <interface_name>;
 
@@ -42,3 +45,4 @@ event ... {
 }
 
 }
+```
