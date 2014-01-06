@@ -14,7 +14,7 @@
 * provides interface RadioPacket;
 * provides interface RadioBuffer;
 * provides interface RadioSend;
-* provides interface RadioReceive;
+* provides interface [RadioReceive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioReceive.nc);
 * provides interface PacketField<uint8_t> as PacketTransmitPower;
 * provides interface PacketField<uint8_t> as PacketRSSI;
 * provides interface PacketField<uint8_t> as PacketTimeSyncOffset;
