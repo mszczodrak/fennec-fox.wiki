@@ -1,4 +1,5 @@
 ### Application Layer Modules
+```
 * provides interface [SplitControl](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/SplitControl.nc);
 * uses interface [< application_module_name >AppParams](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters);
 * uses interface [AMSend](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMSend.nc) as NetworkAMSend;
@@ -7,7 +8,7 @@
 * uses interface [AMPacket](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMPacket.nc) as NetworkAMPacket;
 * uses interface [Packet](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Packet.nc) as NetworkPacket;
 * uses interface [PacketAcknowledgements](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketAcknowledgements.nc) as NetworkPacketAcknowledgements;
-
+```
 
 ### Network Layer Modules
 
