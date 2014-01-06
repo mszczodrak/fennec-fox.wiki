@@ -3,7 +3,12 @@
 
 
 * provides interface [SplitControl](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/SplitControl.nc);
-
+* provides interface [AMSend](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMSend.nc) as NetworkAMSend;
+* provides interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as NetworkReceive;
+* provides interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as NetworkSnoop;
+* provides interface [AMPacket](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMPacket.nc) as NetworkAMPacket;
+* provides interface [Packet](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Packet.nc) as NetworkPacket;
+* provides interface [PacketAcknowledgements](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketAcknowledgements.nc) as NetworkPacketAcknowledgements;
 * uses interface [< network_module_name >NetParams](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters);
 * uses interface [AMSend](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMSend.nc) as MacAMSend;
 * uses interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as MacReceive;
