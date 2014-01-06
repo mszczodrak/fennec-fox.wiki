@@ -29,8 +29,8 @@ components <configuration_name>P;
 and for nesC modules, the following style is used:
 
 ```
-module <module_name>C {
-provides interface <interface_name>;
+module < module_name>C {
+provides interface < interface_name>;
 
 ...
 }
