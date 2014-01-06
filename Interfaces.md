@@ -22,5 +22,5 @@
 * provides interface [RadioState](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioState.nc);
 * provides interface [LinkPacketMetadata](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/LinkPacketMetadata.nc) as RadioLinkPacketMetadata;
 * provides interface [RadioCCA](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioCCA.nc);
-* uses interface [ < radio_module_name > RadioParams](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters);
+* uses interface [ < radio_module_name>RadioParams](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters);
 
