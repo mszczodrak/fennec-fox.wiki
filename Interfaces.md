@@ -1,6 +1,17 @@
-### Network Layer to Application
+### Network Layer Modules
 
 
+
+* provides interface [SplitControl](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/SplitControl.nc);
+
+* uses interface [< network_module_name >NetParams](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters);
+* uses interface [AMSend](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMSend.nc) as MacAMSend;
+* uses interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as MacReceive;
+* uses interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as MacSnoop;
+* uses interface [AMPacket](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMPacket.nc) as MacAMPacket;
+* uses interface [Packet](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Packet.nc) as MacPacket;
+* uses interface [PacketAcknowledgements](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketAcknowledgements.nc) as MacPacketAcknowledgements;
+* uses interface [LinkPacketMetadata](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/LinkPacketMetadata.nc) as MacLinkPacketMetadata;
 
 ### MAC Layer Modules
 
