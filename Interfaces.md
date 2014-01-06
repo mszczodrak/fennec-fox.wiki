@@ -9,7 +9,7 @@
 
 ### Radio Layer to MAC
 
-* provides interface SplitControl;
+* provides interface [SplitControl](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/SplitControl.nc);
 * provides interface Resource as RadioResource;
 * provides interface RadioPacket;
 * provides interface RadioBuffer;
