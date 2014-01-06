@@ -12,7 +12,7 @@
 * provides interface [SplitControl](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/SplitControl.nc);
 * provides interface Resource as RadioResource;
 * provides interface RadioPacket;
-* provides interface RadioBuffer;
+* provides interface [RadioBuffer](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioBuffer.nc);
 * provides interface [RadioSend](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioSend.nc);
 * provides interface [RadioReceive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioReceive.nc);
 * provides interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) < uint8_t > as PacketTransmitPower;
