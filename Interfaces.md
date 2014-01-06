@@ -15,10 +15,10 @@
 * provides interface RadioBuffer;
 * provides interface RadioSend;
 * provides interface [RadioReceive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioReceive.nc);
-* provides interface PacketField<uint8_t> as PacketTransmitPower;
-* provides interface PacketField<uint8_t> as PacketRSSI;
-* provides interface PacketField<uint8_t> as PacketTimeSyncOffset;
-* provides interface PacketField<uint8_t> as PacketLinkQuality;
+* provides interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc)<uint8_t> as PacketTransmitPower;
+* provides interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc)<uint8_t> as PacketRSSI;
+* provides interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc)<uint8_t> as PacketTimeSyncOffset;
+* provides interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc)<uint8_t> as PacketLinkQuality;
 * provides interface RadioState;
 * provides interface LinkPacketMetadata as RadioLinkPacketMetadata;
 * provides interface RadioCCA;
