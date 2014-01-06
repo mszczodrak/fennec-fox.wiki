@@ -19,7 +19,7 @@
 * provides interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) < uint8_t > as PacketRSSI;
 * provides interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) < uint8_t > as PacketTimeSyncOffset;
 * provides interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) < uint8_t > as PacketLinkQuality;
-* provides interface RadioState;
+* provides interface [RadioState](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioState.nc);
 * provides interface LinkPacketMetadata as RadioLinkPacketMetadata;
 * provides interface RadioCCA;
 * uses interface nullRadioParams;
