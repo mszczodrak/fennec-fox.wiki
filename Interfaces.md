@@ -21,6 +21,6 @@
 * provides interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) < uint8_t > as PacketLinkQuality;
 * provides interface [RadioState](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioState.nc);
 * provides interface LinkPacketMetadata as RadioLinkPacketMetadata;
-* provides interface RadioCCA;
+* provides interface [RadioCCA](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioCCA.nc);
 * uses interface nullRadioParams;
 
