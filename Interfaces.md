@@ -8,3 +8,23 @@
 
 
 ### Radio Layer to MAC
+
+provides interface SplitControl;
+provides interface Resource as RadioResource;
+
+provides interface RadioPacket;
+provides interface RadioBuffer;
+provides interface RadioSend;
+provides interface RadioReceive;
+
+provides interface PacketField<uint8_t> as PacketTransmitPower;
+provides interface PacketField<uint8_t> as PacketRSSI;
+provides interface PacketField<uint8_t> as PacketTimeSyncOffset;
+provides interface PacketField<uint8_t> as PacketLinkQuality;
+
+provides interface RadioState;
+provides interface LinkPacketMetadata as RadioLinkPacketMetadata;
+provides interface RadioCCA;
+
+uses interface nullRadioParams;
+
