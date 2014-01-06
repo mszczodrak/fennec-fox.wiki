@@ -2,7 +2,7 @@
 
 
 
-### MAC Layer to Network
+### MAC Layer Modules
 
 * provides interface [SplitControl](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/SplitControl.nc);
 * provides interface [AMSend](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMSend.nc) as MacAMSend;
@@ -12,10 +12,6 @@
 * provides interface [Packet](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Packet.nc) as MacPacket;
 * provides interface [PacketAcknowledgements](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketAcknowledgements.nc) as MacPacketAcknowledgements;
 * provides interface [LinkPacketMetadata](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/LinkPacketMetadata.nc) as MacLinkPacketMetadata;
-
-
-
-
 * uses interface [< mac_module_name >MacParams](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters);
 * uses interface [Resource](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Resource.nc) as RadioResource;
 * uses interface [RadioPacket](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioPacket.nc);
@@ -31,8 +27,7 @@
 * uses interface [RadioCCA](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioCCA.nc);
 
 
-
-### Radio Layer to MAC
+### Radio Layer Modules
 
 * provides interface [SplitControl](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/SplitControl.nc);
 * provides interface [Resource](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Resource.nc) as RadioResource;
