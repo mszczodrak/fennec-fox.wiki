@@ -1,11 +1,14 @@
 
-TelosB
+## TelosB
 
-fennec telosb
+`$ fennec telosb`
 
 or 
-``fennec telosb cc2420x``
+
+`$ fennec telosb cc2420x`
 
 to use cc2420x implementation
 
-Z1
+## Z1
+
+`$ fennec z1`
