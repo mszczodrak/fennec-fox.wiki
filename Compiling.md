@@ -10,4 +10,9 @@ to use cc2420x implementation
 
 ### Z1
 
-`$ fennec z1`
+`$ fennec z1
+
+
+### CapeFox simulator
+
+`$ fennec micaz cape`
