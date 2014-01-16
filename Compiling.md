@@ -12,11 +12,10 @@ to use cc2420x implementation
 
 `$ fennec z1`
 
-### CapeFox simulator
-
-`$ fennec micaz cape`
-
 ### UCProtonB
 
 `$ fennec ucprotonb install avr109,/dev/ttyACM0`
 
+### CapeFox simulator
+
+`$ fennec micaz cape`
