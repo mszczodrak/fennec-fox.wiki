@@ -5,6 +5,6 @@ Welcome to the fennec-fox wiki!
 3. [Dive Into Fennec Fox](wiki/Dive-Into-Fennec-Fox)
 4. [Modules](wiki/Modules)
 5. [Interfaces](wiki/Interfaces)
-6. [Compilation](wiki/Compilation)
+6. [Compiling](wiki/Compiling)
 7. [CapeFox Simulator](wiki/CapeFox-Simulator)
 8. [Coding Style](wiki/Coding-Style)
