@@ -2,11 +2,11 @@ Fennec Fox itself consists of protocol stack module libraries that are bound tog
 
 In the repository, please run
 
-`$ ./install`
+`$ ./install.sh`
 
 This will add to ~/.profile the environment variable FENNEC_FOX_LIB.
 
-After running ./install, please run
+After running ./install.sh, please run
 
 `$ source ~/.profile`
 
