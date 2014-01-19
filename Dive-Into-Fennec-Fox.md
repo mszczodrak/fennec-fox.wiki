@@ -1,1 +1,1 @@
-Dive Into Fennec Fox
+Fennec Fox and Swift Fox are both necessary to create a firmware running on the motes. 
