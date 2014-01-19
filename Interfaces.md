@@ -45,7 +45,7 @@
 * uses interface [RadioReceive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioReceive.nc);
 * uses interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) < uint8_t > as PacketTransmitPower;
 * uses interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) < uint8_t > as PacketRSSI;
-* uses interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) < uint8_t > as PacketTimeSyncOffset;
+* uses interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) < uint32_t > as PacketTimeSync;
 * uses interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) < uint8_t > as PacketLinkQuality;
 * uses interface [RadioState](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioState.nc);
 * uses interface [LinkPacketMetadata](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/LinkPacketMetadata.nc) as RadioLinkPacketMetadata;
