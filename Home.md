@@ -9,4 +9,5 @@ Welcome to the fennec-fox wiki!
 7. [CapeFox Simulator](wiki/CapeFox-Simulator)
 8. [Coding Style](wiki/Coding-Style)
 9. [License](wiki/License)
-10. [Acknowledgments](wiki/Acknowledgments)
+10. [Publications](wiki/Publications)
+11. [Acknowledgments](wiki/Acknowledgments)
