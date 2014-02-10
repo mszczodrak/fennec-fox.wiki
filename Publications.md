@@ -22,14 +22,14 @@ Proc. of IEEE SIES Symp., June, 2013.
 Maria Gorlatova, Robert Margolies, John Sarik, Gerald Stanje, Jianxun Zhu, Baradwaj Vigraham, Marcin K Szczodrak, Luca P Carloni, Peter Kinget, Ioannis Kymissis and Gil Zussman.
 Proc. IEEE INFOCOM'13 mini-conference, Turin, Italy, April, 2013.
 
-Demo: Organic Solar Cell-equipped Energy Harvesting Active Networked Tag (EnHANT) Prototypes
+* Demo: Organic Solar Cell-equipped Energy Harvesting Active Networked Tag (EnHANT) Prototypes
 Gerald Stanje, Paul Miller, Jianxun Zhu, Alexander Smith, Olivia Winn, Robert Margolies, Maria Gorlatova, John Sarik, Marcin K Szczodrak, Baradwaj Vigraham, Luca P Carloni, Peter Kinget, Ioannis Kymissis and Gil Zussman.
 ACM SenSys11, Seattle, WA, November, 2011.
 
-Demo: Prototyping UWB-Enabled EnHANTs
+* Demo: Prototyping UWB-Enabled EnHANTs
 Jianxun Zhu, Gerald Stanje, Robert Margolies, Maria Gorlatova, John Sarik, Zainab Noorbhaiwala, Paul Miller, Marcin K Szczodrak, Baradwaj Vigraham, Luca P Carloni, Peter Kinget, Ioannis Kymissis and Gil Zussman.
 ACM MobiSys11, Washington, DC, June 2011.
 
-Demo: Prototyping UWB-Enabled EnHANTs
+* Demo: Prototyping UWB-Enabled EnHANTs
 Jianxun Zhu, Gerald Stanje, Robert Margolies, Maria Gorlatova, John Sarik, Zainab Noorbhaiwala, Paul Miller, Marcin K Szczodrak, Baradwaj Vigraham, Luca P Carloni, Peter Kinget, Ioannis Kymissis and Gil Zussman.
 ACM MobiSys11, Washington, DC, June 2011.
