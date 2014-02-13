@@ -18,7 +18,7 @@
 * provides interface [AMPacket](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMPacket.nc) as NetworkAMPacket;
 * provides interface [Packet](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Packet.nc) as NetworkPacket;
 * provides interface [PacketAcknowledgements](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketAcknowledgements.nc) as NetworkPacketAcknowledgements;
-* uses interface [< network_module_name >Params](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters);
+* uses interface [< network_module_name > Params](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters);
 * uses interface [AMSend](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMSend.nc) as MacAMSend;
 * uses interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as MacReceive;
 * uses interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as MacSnoop;
