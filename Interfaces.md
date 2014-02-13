@@ -1,7 +1,7 @@
 ### Application Layer Modules
 
 * provides interface [SplitControl](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/SplitControl.nc);
-* uses interface [< application_module_name >Params](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters);
+* uses interface [< application_module_name> Params](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters);
 * uses interface [AMSend](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMSend.nc) as NetworkAMSend;
 * uses interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as NetworkReceive;
 * uses interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as NetworkSnoop;
