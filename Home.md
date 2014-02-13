@@ -1,5 +1,7 @@
 Welcome to the fennec-fox wiki!
 
+Fennec Fox is a platform for low-power wireless embedded devices requiring dynamic network reconfiguration and communication service adaption. Fennec Fox is a platform providing network reconfiguration mechanism. The platform consists of a four-layer network protocol stack, where at run-time various library module may support each layer service. Fennec Fox also provides mechanisms ensuring that all nodes within a network are configured in the same way.
+
 1. [Intro](wiki/Intro)
 2. [Installation](wiki/Installation)
 3. [Dive Into Fennec Fox](wiki/Dive-Into-Fennec-Fox)
