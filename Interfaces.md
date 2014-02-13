@@ -1,7 +1,7 @@
 ### Application Layer Modules
 
 * provides interface [SplitControl](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/SplitControl.nc);
-* uses interface [< application_module_name>](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters)Params;
+* uses interface [< application_module_name >](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters)Params;
 * uses interface [AMSend](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMSend.nc) as NetworkAMSend;
 * uses interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as NetworkReceive;
 * uses interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as NetworkSnoop;
@@ -18,7 +18,7 @@
 * provides interface [AMPacket](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMPacket.nc) as NetworkAMPacket;
 * provides interface [Packet](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Packet.nc) as NetworkPacket;
 * provides interface [PacketAcknowledgements](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketAcknowledgements.nc) as NetworkPacketAcknowledgements;
-* uses interface [< network_module_name > Params](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters);
+* uses interface [< network_module_name >](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters)Params;
 * uses interface [AMSend](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMSend.nc) as MacAMSend;
 * uses interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as MacReceive;
 * uses interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as MacSnoop;
@@ -37,7 +37,7 @@
 * provides interface [Packet](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Packet.nc) as MacPacket;
 * provides interface [PacketAcknowledgements](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketAcknowledgements.nc) as MacPacketAcknowledgements;
 * provides interface [LinkPacketMetadata](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/LinkPacketMetadata.nc) as MacLinkPacketMetadata;
-* uses interface [< mac_module_name >Params](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters);
+* uses interface [< mac_module_name >](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters)Params;
 * uses interface [Resource](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Resource.nc) as RadioResource;
 * uses interface [RadioPacket](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioPacket.nc);
 * uses interface [RadioBuffer](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioBuffer.nc);
@@ -67,4 +67,4 @@
 * provides interface [RadioState](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioState.nc);
 * provides interface [LinkPacketMetadata](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/LinkPacketMetadata.nc) as RadioLinkPacketMetadata;
 * provides interface [RadioCCA](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioCCA.nc);
-* uses interface [< radio_module_name >Params](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters);
+* uses interface [< radio_module_name >](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters)Params;
