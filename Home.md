@@ -6,7 +6,7 @@ Fennec Fox is a platform for low-power wireless embedded devices requiring dynam
 4. [Modules](wiki/Modules)
 5. [Interfaces](wiki/Interfaces)
 6. [Compiling](wiki/Compiling)
-7. [CapeFox Simulator](wiki/CapeFox-Simulator)
+7. [Cape Fox Simulator](wiki/Cape Fox-Simulator)
 8. [Coding Style](wiki/Coding-Style)
 9. [License](wiki/License)
 10. [Publications](wiki/Publications)
