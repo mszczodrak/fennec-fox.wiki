@@ -1,1 +1,1 @@
-Swift Fox programs can be tested in the [Cape Fox Simulator](.
+Cape Fox is a simulator extention to TinyOS's [TOSSIM][http://tinyos.stanford.edu/tinyos-wiki/index.php/TOSSIM]
