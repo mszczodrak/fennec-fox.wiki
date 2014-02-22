@@ -23,7 +23,7 @@ The following figure shows the visualization of the wireless sensor network run-
 
 ![Fennec Fox Protocol Stack](images/fennec_stack_states.png)
 
-The figure above shows a Wireless Sensor Network that has 3 states. In each state, the WSN runs only one network process. Starting from the left, in one state, the WSN runs with a process computing application _App3_. This application's execution is supported with the _Net2_ network protocol, _Mac2_ Medium Access Control (MAC) protocol, and it uses the _Radio1_ radio driver. As a result of some event, which for simplicity we do not specify yet, the WSN context switches from running the network process with _App3_, to a state with another network process that executes _App2_, supported with _Net1_, _Mac1_, and _Radio2_.
+The figure above shows a Wireless Sensor Network that has 3 states. In each state, the WSN runs only one network process. Starting from the left, in one state, the WSN runs with a process computing application _APP3_. This application's execution is supported with the _NET2_ network protocol, _MAC2_ Medium Access Control (MAC) protocol, and it uses the _Radio1_ radio driver. As a result of some event, which for simplicity we do not specify yet, the WSN context switches from running the network process with _APP3_, to a state with another network process that executes _APP2_, supported with _NET1_, _MAC1_, and _RADIO2_.
 
 
 At this moment, please make sure that you have installed:
