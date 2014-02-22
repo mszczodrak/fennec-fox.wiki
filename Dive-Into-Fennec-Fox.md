@@ -61,7 +61,7 @@ In the following example, let's advance the previous Swift Fox program, by addin
 
 ![TelosB Sensor Network Collection](images/target_hardware.png)
 
-
+Now, we can write a Swift Fox program with _telosSens_ application, collecting sensor measurements at mote 75.
 
 ```
 
