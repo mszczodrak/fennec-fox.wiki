@@ -50,3 +50,7 @@ start test
 ```
 
 The code above defines one network process called _sensor_. This process consists of _telosSens_ application module and empty modules running on the network, MAC, and radio layers. The _telosSens_ module takes two parameters: the first one is the address of the mote to which the measurements should be sent to (here it is 1), and the second one is the sensors' sampling frequency (here it is 1024ms). The _sensor_ network process runs in the _test_ state, which is the initial WSN state, in which the network should start at, right after booting up. 
+
+More information about Swift Fox programs (syntax and semantics) can be found [here](https://github.com/mszczodrak/swift-fox/wiki).
+
+If we [compile this Swift Fox program](https://github.com/mszczodrak/swift-fox/wiki/Compiling) and then [compile it to the Telosb platform](https://github.com/mszczodrak/fennec-fox/wiki/Compiling) with mote address 1, then the mote will start reporting sensor measurements over the serial interface. (Note that the _telosSens_ application sends sensor measurements to the network, but even thou the _nullNet_ is a very simple/primitive network layer, it recognizes that the mote destination address - 1 - is this mote, and it signals back receive event to the application layer).
