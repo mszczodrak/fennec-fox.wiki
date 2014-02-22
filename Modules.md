@@ -22,8 +22,13 @@ Each Fennec Fox module is implemented in nesC. [TinyOS Programming](http://www.a
 When implementing a new Fennec Fox module, one must keep in mind the following steps:
 
 1. Add new module location into Swift Fox libraries. (More about this can be found in the [Swift Fox Wiki](https://github.com/mszczodrak/swift-fox/wiki/Compiling))
-2. 
+2. Create a folder with the module name, and inside of this folder create top nesC configuration file called with the module name followed by 'C.nc'. For example, if we create a new module called 'temp' then we need the following:
 
+```
+user@linux $ mkdir temp
+user@linux $ cd temp
+user@linux $ touch tempC.nc
+```
 
 
 ### Module Parameters
