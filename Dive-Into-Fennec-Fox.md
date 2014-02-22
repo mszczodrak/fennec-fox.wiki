@@ -33,7 +33,7 @@ Next, we will go more into details of programming Fennec Fox. First, we will use
 1. [Fennec Fox](https://github.com/mszczodrak/fennec-fox/wiki/Installation)
 2. [Swift Fox](https://github.com/mszczodrak/swift-fox/wiki/Installation)
 
-### Single Process Application
+### Single Process Application Without Networking
 
 TelosB is one of the most popular Wireless Sensor Network platforms. This platform has 3 sensors: humidity, temperature and light. Bellow is an example of a Swift Fox program to create a firmware that collects sensor samples, sends them to another destination mote, and the destination mote sends the measurements over UART. 
 
@@ -54,6 +54,9 @@ The code above defines one network process called _sensor_. This process consist
 More information about Swift Fox programs (syntax and semantics) can be found [here](https://github.com/mszczodrak/swift-fox/wiki).
 
 If we [compile this Swift Fox program](https://github.com/mszczodrak/swift-fox/wiki/Compiling) and then [compile it to the Telosb platform](https://github.com/mszczodrak/fennec-fox/wiki/Compiling) with mote address 1, then the mote will start reporting sensor measurements over the serial interface. (Note that the _telosSens_ application sends sensor measurements to the network, but even thou the _nullNet_ is a very simple/primitive network layer, it recognizes that the mote destination address - 1 - is this mote, so it signals back receive event to the application layer).
+
+
+### Single Network Process Wireless Mesh Sensor Network
 
 ```
 
