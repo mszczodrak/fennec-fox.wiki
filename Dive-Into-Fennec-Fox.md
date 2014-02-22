@@ -35,6 +35,8 @@ Next, we will go more into details of programming Fennec Fox. First, we will use
 
 ### Single Process Application
 
+TelosB is one of the most popular Wireless Sensor Network platforms. This platform has 3 sensors: humidity, temperature and light. Bellow is an example of a Swift Fox program to create a firmware that collects sensor samples, sends them to another destination mote, and the destination mote sends the measurements over UART. 
+
 ```
 configuration sensor { telosSens(1, 1024) 
 			nullNet()
@@ -47,4 +49,4 @@ state test { sensor }
 start test
 ```
 
-
+The code above defines one network process called _sensor_. This process consists of _telosSens_ application module and empty modules running on the network, MAC, and radio layers. The _telosSens_ module takes two parameters: the first one is the address of the mote to which the measurements should be sent to (here it is 1), and the second one is the sensors' sampling frequency (here it is 1024ms). The _sensor_ network process runs in the _test_ state, which is the initial WSN state, in which the network should start at, right after booting up. 
