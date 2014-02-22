@@ -58,6 +58,8 @@ If we [compile this Swift Fox program](https://github.com/mszczodrak/swift-fox/w
 
 ### Single Network Process Wireless Mesh Sensor Network
 
+In the following example, let's advance the previous Swift Fox program, by adding real network communication to the _telosSens_ application execution. This time, when the application will send a packet with a sensor measurements to some destination mote, the destination mote will receive that packet. 
+
 ```
 
 uint16_t dest_node = 75
@@ -76,3 +78,5 @@ state test { sense }
 
 start test
 ```
+
+The code above program a Wireless Sensor Network for Telosb motes. In this example, every mote samples sensors every 3000ms and sends sensor reports to mote with the address 75. The network process consists of the telosSens application, running on top of the Collection Tree Protocol (CTP), implemented as _ctp_ Fennec Fox module taking one parameter: the address of the destination mote, which should receive the application's sensor measurements. The _ctp_ modules uses _csmaca_ MAC module services. This MAC takes 6 parameters, with description commented in the code. The _csmaca_ sends packet through _cc2420_ radio driver module. The radio module takes parameters specifying radio's channel, radio signal strength, and flags for using auto acknowledgement and cyclic-redundancy check.
