@@ -25,10 +25,9 @@ The following figure shows the visualization of the wireless sensor network run-
 
 The figure above shows a Wireless Sensor Network that has 3 states. In each state, the WSN runs only one network process. Starting from the left, in one state, the WSN runs with a process computing application _APP3_. This application's execution is supported with the _NET2_ network protocol, _MAC2_ Medium Access Control (MAC) protocol, and it uses the _RADIO1_ radio driver. All Fennec Fox modules that are running at this process are highlighted on yellow. Other modules that are not running at this state are white.
 
-At some time, as a result of some event, which for simplicity we do not specify yet, the WSN context switches from running the network process with _APP3_, to the state with another network process that executes _APP2_, supported with _NET1_, _MAC1_, and _RADIO2_ (all green color). Later on the WSN, can execute again a context switch to run a network process composed of _APP1_, _NET1_, _MAC2_ and _RADIO1_ Fennec Fox modules. From this blue state, with _APP1_, the WSN can change back to the state with the network process running with _APP2_ (green) or switch to the first state running one network process with _APP3_ (yellow).
+At some time, as a result of some event, which for simplicity we do not specify yet, the WSN context switches from running the network process with _APP3_, to the state with another network process that executes _APP2_, supported with _NET1_, _MAC1_, and _RADIO2_ (all green color). Later on the WSN, can execute again a context switch to run a network process composed of _APP1_, _NET1_, _MAC2_ and _RADIO1_ Fennec Fox modules. From this blue state, with _APP1_, the WSN can change back to the state with the network process running with _APP2_ (green) or switch to the first state running one network process with _APP3_ (yellow). The network state transitions follows the black arrows on the figure; therefore the first (yellow) network state can only switch to the second (green) state and that state cannot switch back to the first state.
 
-
-Next, we will go more into details of programming Fennec Fox. First, we will use a simple example of a Wireless Sensor Network consisting of one state, with one network process. At this moment, please make sure that you have installed:
+Next, we will go more into details of programming Fennec Fox. First, we will use a simple example of a Wireless Sensor Network consisting of one state, running with one network process. At this moment, please make sure that you have installed:
 
 1. [Fennec Fox](https://github.com/mszczodrak/fennec-fox/wiki/Installation)
 2. [Swift Fox](https://github.com/mszczodrak/swift-fox/wiki/Installation)
@@ -50,12 +49,11 @@ state test { sensor }
 start test
 ```
 
-The code above defines one network process called _sensor_. This process consists of _telosSens_ application module and empty modules running on the network, MAC, and radio layers. The _telosSens_ module takes two parameters: the first one is the address of the mote to which the measurements should be sent to (here it is 1), and the second one is the sensors' sampling frequency (here it is 1024ms). The _sensor_ network process runs in the _test_ state, which is the initial WSN state, in which the network should start at, right after booting up. 
+The code above defines one network process called _sensor_. This process consists of _telosSens_ application module and empty modules running on the network, MAC, and radio layers. The _telosSens_ module takes two parameters: the first one is the address of the mote to which the measurements should be sent to (here it is 1), and the second one is the sensors' sampling frequency (here it is 1024ms). The _sensor_ network process runs in the _test_ state, which is the initial WSN state, in which the network should start right after booting up. 
 
 More information about Swift Fox programs (syntax and semantics) can be found [here](https://github.com/mszczodrak/swift-fox/wiki).
 
-If we [compile this Swift Fox program](https://github.com/mszczodrak/swift-fox/wiki/Compiling) and then [compile it to the Telosb platform](https://github.com/mszczodrak/fennec-fox/wiki/Compiling) with mote address 1, then the mote will start reporting sensor measurements over the serial interface. (Note that the _telosSens_ application sends sensor measurements to the network, but even thou the _nullNet_ is a very simple/primitive network layer, it recognizes that the mote destination address - 1 - is this mote, so it signals back receive event to the application layer).
-
+If we [compile this Swift Fox program](https://github.com/mszczodrak/swift-fox/wiki/Compiling) and then [compile it to the Telosb platform](https://github.com/mszczodrak/fennec-fox/wiki/Compiling) with mote address 1, then the mote will start reporting sensor measurements over the serial interface. In [the _teslosSens_ documentation we read](https://github.com/mszczodrak/fennec-fox/tree/master/src/Application/tests/TelosbSensors) that this application sends sensor measurements first to the network, not do the serial interface. But because it runs on the _nullNet_ network module, this very simple/primitive network layer recognizes that the destination address where the sensor measurements should be sent to is 1 (this mote), instead of sending packet to MAC, it signals back to the application layer the receive event.
 
 ### Single Network Process with Wireless Mesh Network
 
