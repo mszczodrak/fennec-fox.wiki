@@ -37,9 +37,26 @@ Looks like SUCCESS
 
 Don't forget to add the following line to $(FENNEC_FOX_LIB)/src/support/sfc/fennec.sfl
 
-use  <layer> <give_it_a_name> $(FENNEC_FOX_LIB)/src/Application/foo
+use  <layer> <give_it_a_name> $(FENNEC_FOX_LIB)/src/Application/foo()
 
 user@linux $
 ```
 
+Now, if we add this line:
+
+```
+use application myFoo $(FENNEC_FOX_LIB)/src/Application/foo()
+```
+
+to $(FENNEC_FOX_LIB)/src/support/sfc/fennec.sfl, we can use the myFoo module in a Swift Fox program. For example, the following Swift Fox program should successfully compile: 
+
+```
+
+configuration hello { myFoo()     # Application layer module
+        nullNet()       # Network layer module
+        nullMac()       # MAC layer module
+        nullRadio()     # Radio layer module
+        }
+start hello
+```
 ### Module Parameters
