@@ -28,10 +28,12 @@ The figure above shows a Wireless Sensor Network that has 3 states. In each stat
 At some time, as a result of some event, which for simplicity we do not specify yet, the WSN context switches from running the network process with _APP3_, to the state with another network process that executes _APP2_, supported with _NET1_, _MAC1_, and _RADIO2_ (all green color). Later on the WSN, can execute again a context switch to run a network process composed of _APP1_, _NET1_, _MAC2_ and _RADIO1_ Fennec Fox modules. From this blue state, with _APP1_, the WSN can change back to the state with the network process running with _APP2_ (green) or switch to the first state running one network process with _APP3_ (yellow).
 
 
-At this moment, please make sure that you have installed:
+Next, we will go more into details of programming Fennec Fox. First, we will use a simple example of a Wireless Sensor Network consisting of one state, with one network process. At this moment, please make sure that you have installed:
 
 1. [Fennec Fox](https://github.com/mszczodrak/fennec-fox/wiki/Installation)
 2. [Swift Fox](https://github.com/mszczodrak/swift-fox/wiki/Installation)
+
+## Single Process Application
 
 
 
