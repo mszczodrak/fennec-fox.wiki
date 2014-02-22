@@ -54,3 +54,22 @@ The code above defines one network process called _sensor_. This process consist
 More information about Swift Fox programs (syntax and semantics) can be found [here](https://github.com/mszczodrak/swift-fox/wiki).
 
 If we [compile this Swift Fox program](https://github.com/mszczodrak/swift-fox/wiki/Compiling) and then [compile it to the Telosb platform](https://github.com/mszczodrak/fennec-fox/wiki/Compiling) with mote address 1, then the mote will start reporting sensor measurements over the serial interface. (Note that the _telosSens_ application sends sensor measurements to the network, but even thou the _nullNet_ is a very simple/primitive network layer, it recognizes that the mote destination address - 1 - is this mote, so it signals back receive event to the application layer).
+
+```
+
+uint16_t dest_node = 75
+uint16_t freq = 3000
+
+configuration sense { telosSens(dest_node, 3000)
+                        ctp(dest_node)
+                        csmaca(dest_node, 0, 10, 10, 1, 1, 1)
+                        # always ON, delay_after_receive, backoff, min_backoff
+                        # ack, cca, crc
+                        cc2420(26, 31, 1, 1)
+                        # channel, power, ack, crc
+                        }
+
+state test { sense }
+
+start test
+```
