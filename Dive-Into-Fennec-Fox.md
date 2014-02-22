@@ -1,1 +1,1 @@
-Fennec Fox and Swift Fox are both necessary to create a firmware running on the motes. 
+Fennec Fox is a system framework that provides mechanisms to run multiple, heterogeneous processes on a single Wireless Sensor Network. This framework is programmed with [Swift Fox](https://github.com/mszczodrak/swift-fox/wiki) programming language. 
