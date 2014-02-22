@@ -27,6 +27,19 @@ When implementing a new Fennec Fox module, one must keep in mind the following s
 
 ### Quick Prototyping
 
+The simplest way of creating a new module is by copying an existing module and modify it for your needs. Fennec Fox has scripts that help to create a new module template based on a simple module implementation.
+For example, in src/Application, we can find [create.sh](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/create.sh) bash script that makes a copy of the _nullApp_ application module. Using this script we can quickly add a new module to the Fennec Fox standard library. For example, let's assume we create a new application called _foo_, then we do the following:
 
+```
+user@linux $ cd src/Application
+user@linux $ ./create.sh foo
+Looks like SUCCESS
+
+Don't forget to add the following line to $(FENNEC_FOX_LIB)/src/support/sfc/fennec.sfl
+
+use  <layer> <give_it_a_name> $(FENNEC_FOX_LIB)/src/Application/foo
+
+user@linux $
+```
 
 ### Module Parameters
