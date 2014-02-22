@@ -19,10 +19,11 @@ So let's review basic terminology:
 1. **network process** - is an application computation logic executing across the network, together with the communication logic defining how the network motes should communicate while executing a given application
 2. **network state** - is a set of network processes that are executing at a given time
 
-
+The following figure shows the visualization of the wireless sensor network run-time execution. 
 
 ![Fennec Fox Protocol Stack](images/fennec_stack_states.png)
 
+The figure above shows a Wireless Sensor Network that has 3 states. In each state, the WSN runs only one network process. Starting from the left, in one state, the WSN runs with a process computing application _App3_. This application's execution is supported with the _Net2_ network protocol, _Mac2_ Medium Access Control (MAC) protocol, and it uses the _Radio1_ radio driver. As a result of some event, which for simplicity we do not specify yet, the WSN context switches from running the network process with _App3_, to a state with another network process that executes _App2_, supported with _Net1_, _Mac1_, and _Radio2_.
 
 
 At this moment, please make sure that you have installed:
