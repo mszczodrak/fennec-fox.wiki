@@ -15,6 +15,7 @@ The compiled program is installed on the WSN motes. At run-time, as Fennec Fox s
 with the radio driver.
 
 So let's review basic terminology:
+
 1. **network process** - is an application computation logic executing across the network, together with the communication logic defining how the network motes should communicate while executing a given application
 2. **network state** - is a set of network processes that are executing at a given time
 
