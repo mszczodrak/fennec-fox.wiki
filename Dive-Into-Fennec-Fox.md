@@ -1,3 +1,35 @@
-Fennec Fox is a system framework that provides mechanisms to run multiple, heterogeneous processes on a single Wireless Sensor Network. This framework is programmed with [Swift Fox](https://github.com/mszczodrak/swift-fox/wiki) programming language. 
+Fennec Fox is a system framework that provides mechanisms to run multiple, heterogeneous processes on a single Wireless Sensor Network. This framework is programmed with [Swift Fox](https://github.com/mszczodrak/swift-fox/wiki) programming language. Swift Fox programs are used to model the execution of multiple processes across a network of low-power devices as a Finite State Machine.
+Thus, the whole network has a notion of **state**. Each state executes one or more **processes**.
+Transitions among the network states schedule the execution of different processes on the network motes.
+This resembles a typical model of an operating system, which switches execution of multiple processes on a single machine.
+
+In Fennec Fox the same set of processes executes on all the motes. These processes require communication services supporting information exchange among the motes. Processes may have different and sometimes conflicting communication requirements. For example, one process may require a duty-cycled many-to-one data
+collection, and another process may need a high-throughput one-to-one data streaming. To perform their duties, these two processes use different network and MAC protocols and sometimes different radio configurations. Because these two processes use different communication protocols, they cannot execute on the same network simultaneously. Fennec Fox solves this problem by running these processes asynchronously and reconfiguring the whole network protocol stack.
+
+Each Fennec Fox process is scheduled to execute on a dedicated four-layer protocol stack. The top layer of the protocol stack, called Application, runs the process code. For instance, a process code might
+periodically sample a sensor, compute the average of the last few samples, and send it across the network. The Network layer runs the network protocol (e.g. [CTP](http://dl.acm.org/citation.cfm?id=1644040) for data collection or [Trickle](http://dl.acm.org/citation.cfm?id=1364804) for data dissemination) that provides the
+communication service required by the Application layer code. The MAC layer executes one of the available MAC protocols, such as CSMA, TDMA, and their duty-cycled version. The Radio layer provides the driver code controlling a particular radio chip.
+
+Fennec Fox processes are defined in a Swift Fox program. In the program, each process must specify the application code and list the network, MAC, and radio mechanisms that support the application's execution.
+The compiled program is installed on the WSN motes. At run-time, as Fennec Fox schedules the execution of a process across the network, it also schedules the execution of the network and MAC protocols together
+with the radio driver.
+
+So let's review basic terminology:
+1. **network process** - is an application computation logic executing across the network, together with the communication logic defining how the network motes should communicate while executing a given application
+2. **network state** - is a set of network processes that are executing at a given time
+
+
 
 ![Fennec Fox Protocol Stack](images/fennec_stack_states.png)
+
+
+
+At this moment, please make sure that you have installed:
+
+1. [Fennec Fox](https://github.com/mszczodrak/fennec-fox/wiki/Installation)
+2. [Swift Fox](https://github.com/mszczodrak/swift-fox/wiki/Installation)
+
+
+
+
+
