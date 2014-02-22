@@ -35,7 +35,7 @@ Next, we will go more into details of programming Fennec Fox. First, we will use
 
 ### Single Process Application
 
-`
+```
 configuration sensor { telosSens(1, 1024) 
 			nullNet()
 			nullMac()
@@ -45,6 +45,6 @@ configuration sensor { telosSens(1, 1024)
 state test { sensor }
 
 start test
-`
+```
 
 
