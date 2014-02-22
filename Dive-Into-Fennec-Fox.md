@@ -57,7 +57,11 @@ If we [compile this Swift Fox program](https://github.com/mszczodrak/swift-fox/w
 
 ### Single Network Process with Wireless Mesh Network
 
-In the following example, let's advance the previous Swift Fox program, by adding real network communication to the _telosSens_ application execution. This time, when the application will send a packet with a sensor measurements to some destination mote, the destination mote will receive that packet. 
+In the following example, let's advance the previous Swift Fox program, by adding real network communication to the _telosSens_ application execution. This time, when the application will send a packet with a sensor measurements to some destination mote, the destination mote will receive that packet. One example of such system is shown on the figure below. There are 5 TelosB motes sending sensor measurements over the radio. By programming the right most mote, which is attached to PC over USB, with ID 75, the PC will receive sensor measurements from all the other motes in the network. Make sure that the other motes have different IDs; e.g 71, 72, 73, and 74.
+
+![TelosB Sensor Network Collection](images/target_hardware.png)
+
+
 
 ```
 
