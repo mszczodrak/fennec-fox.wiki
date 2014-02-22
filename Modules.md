@@ -19,5 +19,9 @@ During Swift Fox program compilation, the compiler will link to the nesC configu
 
 Each Fennec Fox module is implemented in nesC. [TinyOS Programming](http://www.amazon.com/TinyOS-Programming-Philip-Levis/dp/0521896061) is one of the good examples of learning how to program in nesC.
 
+When implementing a new Fennec Fox module, one must keep in mind the following steps:
+1. Add new module location into Swift Fox libraries. (More about this can be found in the [Swift Fox Wiki](https://github.com/mszczodrak/swift-fox/wiki/Compiling))
+
+
 
 ### Module Parameters
