@@ -38,6 +38,7 @@ Next, we will go more into details of programming Fennec Fox. First, we will use
 TelosB is one of the most popular Wireless Sensor Network platforms. This platform has 3 sensors: humidity, temperature and light. Bellow is an example of a Swift Fox program to create a firmware that collects sensor samples, sends them to another destination mote, and the destination mote sends the measurements over UART. 
 
 ```
+
 configuration sensor { telosSens(1, 1024) 
 			nullNet()
 			nullMac()
