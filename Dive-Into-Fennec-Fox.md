@@ -57,7 +57,7 @@ More information about Swift Fox programs (syntax and semantics) can be found [h
 If we [compile this Swift Fox program](https://github.com/mszczodrak/swift-fox/wiki/Compiling) and then [compile it to the Telosb platform](https://github.com/mszczodrak/fennec-fox/wiki/Compiling) with mote address 1, then the mote will start reporting sensor measurements over the serial interface. (Note that the _telosSens_ application sends sensor measurements to the network, but even thou the _nullNet_ is a very simple/primitive network layer, it recognizes that the mote destination address - 1 - is this mote, so it signals back receive event to the application layer).
 
 
-### Single Network Process Wireless Mesh Sensor Network
+### Single Network Process with Wireless Mesh Network
 
 In the following example, let's advance the previous Swift Fox program, by adding real network communication to the _telosSens_ application execution. This time, when the application will send a packet with a sensor measurements to some destination mote, the destination mote will receive that packet. 
 
