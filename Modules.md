@@ -4,12 +4,12 @@ Fennec Fox has Standard Library, a set of Fennec Fox modules that are already im
 
 The Blink application source code is in [src/Application/tests/Blink](https://github.com/mszczodrak/fennec-fox/tree/master/src/Application/tests/Blink). The [fennec.sfl](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/sfc/fennec.sfl) has the following definition of this application module:
 
-'''
+```
 
 use application blink $(FENNEC_FOX_LIB)/Application/tests/Blink ( 
 		uint8_t led=1, 
 		uint16_t delay=1024 )
-'''
+```
 
 This code from the Fennec Fox standard library says that there is a Fennec Fox module in src/Application/tests/Blink. This module is an application (_use application_) and once it is used in a Swift Fox program, it is called _blink_. The Blink module takes two parameters, each of then is of type uint8_t and by default the parameters have values of 1 and 1024.
 
