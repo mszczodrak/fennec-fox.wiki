@@ -87,3 +87,12 @@ start test
 ```
 
 The code above programs a Wireless Sensor Network with Telosb motes. In this example, every mote samples sensors every 3000ms and sends sensor reports to the mote with the address 75. The network process consists of the _telosSens_ application, running on top of the Collection Tree Protocol (CTP), implemented as _ctp_ Fennec Fox module taking one parameter: the address of the destination mote, which should receive the application's sensor measurements. The _ctp_ modules uses _csmaca_ MAC module services. This MAC takes 6 parameters, with description commented in the code. The _csmaca_ sends packet through _cc2420_ radio driver module. The radio module takes parameters specifying radio's channel, radio signal strength, and flags for using auto acknowledgement and cyclic-redundancy check.
+
+In the presented examples we have seen two different Swift Fox programs. In those programs we were changing the system run-time execution logic by using different Fennec Fox modules running on the layers of the Fennec Fox protocol stack, and by changing the parameters that are passed to those modules. With these examples, we can now distinguish two system development spaces:
+
+1. Network level programming - using Swift Fox program define the processes that are executing on the network
+2. Mote level programming - using [nesC](http://dl.acm.org/citation.cfm?id=781133) program new application, network, MAC and radio modules that are running on every mote of the network and which are used in Swift Fox  programs to build network processes
+
+We have seen one example of a application module: _telosSens_. The nesC implementation of this application module can be found [here](https://github.com/mszczodrak/fennec-fox/tree/master/src/Application/tests/TelosbSensors). We have seen two examples of network modules: [nullNet](https://github.com/mszczodrak/fennec-fox/tree/master/src/Network/nullNet) and [ctp](https://github.com/mszczodrak/fennec-fox/tree/master/src/Network/ctp). Similarly, we can browse [Fennec Fox source code](https://github.com/mszczodrak/fennec-fox/tree/master/src) to find other application, network, MAC, and radio modules that are part of the Fennec Fox standard library. 
+
+[More information about modules and how to program them can be found here.](https://github.com/mszczodrak/fennec-fox/wiki/Modules)
