@@ -65,6 +65,10 @@ Now, we can write a Swift Fox program with _telosSens_ application, collecting s
 
 ```
 
+# this is a comment
+# and below are global variables that can be passed to the
+# Fennec Fox modules
+
 uint16_t dest_node = 75
 uint16_t freq = 3000
 
@@ -82,4 +86,4 @@ state test { sense }
 start test
 ```
 
-The code above program a Wireless Sensor Network for Telosb motes. In this example, every mote samples sensors every 3000ms and sends sensor reports to mote with the address 75. The network process consists of the telosSens application, running on top of the Collection Tree Protocol (CTP), implemented as _ctp_ Fennec Fox module taking one parameter: the address of the destination mote, which should receive the application's sensor measurements. The _ctp_ modules uses _csmaca_ MAC module services. This MAC takes 6 parameters, with description commented in the code. The _csmaca_ sends packet through _cc2420_ radio driver module. The radio module takes parameters specifying radio's channel, radio signal strength, and flags for using auto acknowledgement and cyclic-redundancy check.
+The code above programs a Wireless Sensor Network with Telosb motes. In this example, every mote samples sensors every 3000ms and sends sensor reports to the mote with the address 75. The network process consists of the _telosSens_ application, running on top of the Collection Tree Protocol (CTP), implemented as _ctp_ Fennec Fox module taking one parameter: the address of the destination mote, which should receive the application's sensor measurements. The _ctp_ modules uses _csmaca_ MAC module services. This MAC takes 6 parameters, with description commented in the code. The _csmaca_ sends packet through _cc2420_ radio driver module. The radio module takes parameters specifying radio's channel, radio signal strength, and flags for using auto acknowledgement and cyclic-redundancy check.
