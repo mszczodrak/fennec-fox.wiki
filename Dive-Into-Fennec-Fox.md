@@ -60,7 +60,7 @@ If we [compile this Swift Fox program](https://github.com/mszczodrak/swift-fox/w
 uint16_t dest_node = 75
 uint16_t freq = 3000
 
-configuration sense { telosSens(dest_node, 3000)
+configuration sense { telosSens(dest_node, freq)
                         ctp(dest_node)
                         csmaca(dest_node, 0, 10, 10, 1, 1, 1)
                         # always ON, delay_after_receive, backoff, min_backoff
