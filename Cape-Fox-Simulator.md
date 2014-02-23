@@ -48,7 +48,7 @@ configuration sense { telosSens(5, 1024)
                         csmaca(5, 0, 10, 10, 1, 1, 1)
                         # always ON, delay_after_receive, backoff, min_backoff
                         # ack, cca, crc
-                        **cape()**
+                        cape()
                         }
 
 state test { sense }
@@ -56,7 +56,7 @@ state test { sense }
 start test
 ```
 
-
+Noticed the difference on the radio layer of the sense network process: instead of using the cc2420() radio driver, the process runs on the cape() radio driver, a code that simulated wireless communication.
 
 
 ![Simulated System Architecture](images/target_sim.png)
