@@ -33,5 +33,31 @@ start test
 
 In this program we assume that the Fennec Fox application module collects measurements from the sensors that are on the TelosB motes. At the picture above, the sink mote is the mote attached through the serial cable to a PC, and it has address ID 5. Sensors' measurements are collected every 1024ms, and they are forwarded to the sink mote (ID 5) over the CTP data collection network protocol. Because TelosB motes use [CC2420](http://www.ti.com/lit/ds/symlink/cc2420.pdf) radio chip for the wireless communication, the Swift Fox _sense_ network process uses the _cc2420_ radio driver, sending packets on the channel 26, with the maximum (31) signal strength (0dBm).
 
+Before we program and test the code that is running on the motes, we may want to test it in a simulator. In Cape Fox simulator we will be able to test the top three layers of the stack, i.e. the application, network and MAC layers. This means that the same code that will run on these layers in the final hardware implementation is the same code that we can test in the simulator. In the sensor measurements collection application there are two differences between the actual hardware code implementation and the code that we can test in the simulator:
+
+1. we simulate the wireless radio communication
+2. we simulate sensor measurements
+
+That is, every part of the Wireless Sensor Network or a Cyber-Physical System that is interacting with the surrounding environment must be simulated. Thus, we simulated wireless communication and simulate sensor measurements.
+
+First, let's look at the example of the Swift Fox code above and its modification to enable Cape Fox simulation:
+
+```
+configuration sense { telosSens(5, 1024)
+                        ctp(5)
+                        csmaca(5, 0, 10, 10, 1, 1, 1)
+                        # always ON, delay_after_receive, backoff, min_backoff
+                        # ack, cca, crc
+                        **cape()**
+                        }
+
+state test { sense }
+
+start test
+```
+
+
+
+
 ![Simulated System Architecture](images/target_sim.png)
-![Cape Fox Simulator](images/cape_architecture.png)
+![Cape Fox Simulator](images/cape_ )
