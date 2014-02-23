@@ -31,7 +31,7 @@ state test { sense }
 start test
 ```
 
-In this program we assume that the Fennec Fox application module collects measurements from the sensors that are on the TelosB motes. The sink mote at the picture above that is attached over the serial to a PC, has address ID 5. Sensors' measurements are collected every 1024ms, and they are forwarded to the sink mote (ID 5) over CTP data collection network protocol. Because TelosB motes use [CC2420](http://www.ti.com/lit/ds/symlink/cc2420.pdf) radio chip for the wireless communication, the Swift Fox network process uses the cc2420 radio driver
+In this program we assume that the Fennec Fox application module collects measurements from the sensors that are on the TelosB motes. At the picture above, the sink mote is the mote attached through the serial cable to a PC, and it has address ID 5. Sensors' measurements are collected every 1024ms, and they are forwarded to the sink mote (ID 5) over the CTP data collection network protocol. Because TelosB motes use [CC2420](http://www.ti.com/lit/ds/symlink/cc2420.pdf) radio chip for the wireless communication, the Swift Fox _sense_ network process uses the _cc2420_ radio driver, sending packets on the channel 26, with the maximum (31) signal strength (0dBm).
 
 ![Simulated System Architecture](images/target_sim.png)
 ![Cape Fox Simulator](images/cape_architecture.png)
