@@ -135,6 +135,53 @@ state simple_sim { count }
 start simple_sim
 ```
 
-This code is a modified version of the code example presented above, with the _telosSens_ application substituted with _counter_ Fennec Fox application module. [This application](https://github.com/mszczodrak/fennec-fox/tree/master/src/Application/tests/Counter) instead of sending sensor measurements to the destination node, it sends a message with a counter that is increased by 1 after each transmission.
+This code is a modified version of the code example presented above, with the _telosSens_ application substituted with _counter_ Fennec Fox application module. [This application](https://github.com/mszczodrak/fennec-fox/tree/master/src/Application/tests/Counter) instead of sending sensor measurements to the destination node, it sends a message with a counter that is increased by 1 after each transmission. If we save this program in _counter_cape.sfp_ file, then we can compile it as follows:
+
+```
+user@linux $ sfc counter_cape.sfp
+user@linux $ fennec micaz cape
+```
+
+Next, we go to the [src/support/cape/sim](https://github.com/mszczodrak/fennec-fox/tree/master/src/support/cape/sim) directory and run 
+
+```
+user@linux $ ./fastSim.py
+```
+ 
+Which will run the Cape Fox simulator, following the [fastSim.py](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/cape/sim/fastSim.py) script. In this script we see that the simulation is set with the following parameters:
+
+```
+		self.dbg_channels = ["Application", "Network"]
+		self.cape.setTopologyFile("topos/4/linkgain.out")
+		self.cape.setNoiseFile("noise/casino.txt")
+		self.cape.setSimulationTime(200)
+```
+
+These parameters say that the simulator should record all **dbg()** statements from the tested embedded firmware that are send to "Application" and "Network". For example, in [src/Application/tests/Counter/CounterP.nc](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/Counter/CounterP.nc) we see for example the following lines of code:
+
+```
+	dbg("Application", "Counter SplitControl.start()");
+
+	dbg("Application", "Counter starting delay: %d", send_delay);
+	dbg("Application", "Counter starting src: %d  dest: %d",
+		call CounterParams.get_src(), call CounterParams.get_dest());
+```
+
+The fastSim.py also sets the network topology to a 2-by-2 grid, with total of 4 motes. The radio noise simulation follows the model from the casino.txt file, and the simulation runs for 200 seconds.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ![Cape Fox Simulator](images/cape_architecture.png)
