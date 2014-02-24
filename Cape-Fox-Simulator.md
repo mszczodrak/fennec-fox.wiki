@@ -6,7 +6,7 @@ Besides TOSSIM functionality, Cape Fox also provides:
 * integration with [TOSSIM Live extension](http://tinyos.stanford.edu/tinyos-wiki/index.php/TOSSIM_Live)
 * interface for inserting real-time sensor data or sensor data traces
 * interface for reading actuation signals 
-* support Fennec Fox protocol stack
+* support for execution of the Fennec Fox protocol stack
 
 The Cape Fox source code comes with Fennec Fox. It is located in [src/support/cape](https://github.com/mszczodrak/fennec-fox/tree/master/src/support/cape). Examples of the simulator control scripts can be found in **sim** directory.
 
