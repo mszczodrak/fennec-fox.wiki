@@ -3,7 +3,7 @@ Cape Fox is a simulator build as an extension to TinyOS's [TOSSIM](http://tinyos
 Besides TOSSIM functionality, Cape Fox also provides:
 
 * support for simulation of the MAC protocol source code implementation
-* enhancements to [TOSSIM Live extension](http://tinyos.stanford.edu/tinyos-wiki/index.php/TOSSIM_Live)
+* integration with [TOSSIM Live extension](http://tinyos.stanford.edu/tinyos-wiki/index.php/TOSSIM_Live)
 * interface for inserting real-time sensor data or sensor data traces
 * interface for reading actuation signals 
 * support Fennec Fox protocol stack
