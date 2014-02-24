@@ -57,7 +57,7 @@ start test
 ```
 
 Noticed the difference on the radio layer of the sense network process: instead of using the cc2420() radio driver, the process runs on the **cape()** radio driver, a code that links to the simulator's model of wireless communication.
-Switching the radio driver from the one specific to the target platform architecture into the cape() is all it is needed to let the Swift Fox program to be successfully tested in the Cape Fox simulator. Thus, now we can imagine that instead of running actual wireless network, we simulate a network as the one shown on the figure below.
+Switching the radio driver from the one specific to the target platform architecture into the cape() is everything that is needed to let the Swift Fox program to be successfully tested in the Cape Fox simulator. Thus, now we can imagine that instead of running actual wireless network, we simulate a network as the one shown on the figure below.
 
 ![Simulated System Architecture](images/target_sim.png)
 
@@ -89,9 +89,9 @@ TelosbSensorsP.ReadLight -> CapeLightC.Read16;
 #endif
 ```
 
-From this code we learn the following. First, the application's implementation module [TelosbSensorsP.nc](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/TelosbSensors/TelosbSensorsP.nc) is using ReadHumidity, ReadTemperature, and ReadLight interfaces to connect to the sensors. Each of those interfaces is of type Read<uint16_t>. The ```#ifndef TOSSIM``` and ```#else   ... #endif``` are include guards that specify when the application module should wire to actual sensors' drivers and when it should wire into simulated sensor drivers. When the code is not compiled into TOSSIM simulator, the module wires to SensirionSht11C and HamamatsuS10871TsrC sensors' drivers. When the code is compiled for simulation, the TelosbSensorsP.nc wires into generic simulated Cape Fox data input streams [CapeInputC](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/cape/src/CapeInputC.nc). Then, during the simulation, the CapeInputC retrieves simulated measurements from the Cape Fox simulator. 
+From this code we learn the following. First, the application's implementation module [TelosbSensorsP.nc](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/TelosbSensors/TelosbSensorsP.nc) is using ReadHumidity, ReadTemperature, and ReadLight interfaces to connect to the sensors. Each of those interfaces is of type Read< uint16_t >. The ```#ifndef TOSSIM``` and ```#else   ... #endif``` are include guards that specify when the application module should wire to the actual sensors' drivers and when it should wire into the simulated sensor drivers. When the code is not compiled into TOSSIM simulator, the module wires to SensirionSht11C and HamamatsuS10871TsrC sensors' drivers. When the code is compiled for simulation, the TelosbSensorsP.nc wires into generic simulated Cape Fox data input streams [CapeInputC](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/cape/src/CapeInputC.nc). Then, during the simulation, the CapeInputC retrieves simulated measurements from the Cape Fox simulator. 
 
-Next we look into the steps necessary to compile and run a Cape Fox simulation. Let's say that the above Swift Fox program (the one with cape() as the radio driver) is saved in a file called _telosB_cape.sfp_. Then, we can compile this program as follows:
+Next we look into the steps necessary to compile and run an instance of Cape Fox simulation. Let's say that the above Swift Fox program (the one with cape() as the radio driver) is saved in a file called telosB_cape.sfp. Then, we can compile this program as follows:
 
 ```
 user@linux $ sfc telosB_cape.sfp
