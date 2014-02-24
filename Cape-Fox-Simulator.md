@@ -233,7 +233,7 @@ user@linux $ ./realTimeSim.py
 
 This will run the simulation, with the simulate time advancing according to the real clock of the computer that runs the simulation. During the execution, all _dbg_ channels that are enabled will be generating log statements in the results directory.
 
-Because _telosSens_ application sends messages over the serial connection, we can see those messages by running another Python script that connects to the TinyOS serial forwarder set up by the Cape Fox simulator. In the second window shell, we run Python script that follows TinyOS's API of connecting to Serial Forwarder:
+Because _telosSens_ application sends messages over the serial connection, we can see those messages by running another Python script that connects to the TinyOS serial forwarder set up by the Cape Fox simulator. In the second window shell, we run [UARTGateway.py](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/cape/sim/UARTGateway.py) Python script that follows TinyOS's API of connecting to Serial Forwarder:
 
 ```
 user@linux $ ./UARTGateway.py
@@ -259,8 +259,75 @@ Message <TelosbMsg>
   [light=0x0]
 ```
 
+In this example, Cape Fox simulated create a set of sensors' measurements. However, we can also set the sensors' measurements by ourselves. With realTimeSim.py script running in one window
+
+```
+user@linux $ ./realTimeSim.py
+```
+
+and UARTGateway.py script running in another window
+
+```
+user@linux $ ./UARTGateway.py
+```
+
+we open a third shell window to run a script that will send in real-time sensor' measurements into the running Cape Fox simulator. 
+
+The [sensorDataInsert.py](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/cape/sim/sensorDataInsert.py) Python script shows an example of real-time data trace insert. The following code shows the steps when the sensors' measurements are sent to the simulator, and where the new sensor traces are generated:
+
+```
+
+        def run(self):
+                self.__run = True
+                while(self.__run):
+                        for node_id in range(self.number_of_sensors):
+                                try:
+                                        msg_si = pack("!HHL", node_id, 0, self.hum)
+                                        self.sock.send(msg_si)
+                                        msg_si = pack("!HHL", node_id, 1, self.temp)
+                                        self.sock.send(msg_si)
+                                        msg_si = pack("!HHL", node_id, 2, self.light)
+                                        self.sock.send(msg_si)
+                                except:
+                                        self.__run = False
+
+                        time.sleep(self.sleep_time)
+                        self.__updateSensorValue()
 
 
+        def __updateSensorValue(self):
+                self.hum = math.fabs(4 * math.sin(time.time() / 2))
+                self.temp = math.fabs(16 * math.sin(time.time() * 2))
+                self.light = math.fabs(32 * math.sin(time.time()))
+                print "Humidity: %d  Temp: %d  Light: %d" % (self.hum, self.temp, self.light)
+```
 
+When we run this scrip:
+
+```
+user@linux $ ./sensorDataInsert.py
+```
+
+We should notice the change in the messages sent over the simulated serial interface. The UARTGateway.py script should now print messages with the sensors' measurements equal to the ones inserted into the simulator by the sensorDataInsert.py script.
+
+```
+1393207767.66 3 0 2 12 29
+Message <TelosbMsg> 
+  [seq=0x0]
+  [src=0x0]
+  [hum=0x0]
+  [temp=0xc]
+  [light=0x1d]
+
+1393207767.66 0 0 0 12 29
+Message <TelosbMsg> 
+  [seq=0x0]
+  [src=0x1]
+  [hum=0x2]
+  [temp=0xc]
+  [light=0x1d]
+```
+
+The following figure summarized the Cape Fox architecture:
 
 ![Cape Fox Simulator](images/cape_architecture.png)
