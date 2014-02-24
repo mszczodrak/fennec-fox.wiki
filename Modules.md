@@ -60,5 +60,41 @@ configuration hello { myFoo()     # Application layer module
 start hello
 ```
 
-
 ### Module Parameters
+
+Each Fennec Fox module can receive multiple parameters that are passed from the Swift Fox program level. One example of parameters passed to a module is the [TelosbSensors](https://github.com/mszczodrak/fennec-fox/tree/master/src/Application/tests/TelosbSensors) application. This application expects to receive two parameters: the address of the mote to which the sensor measurements should be send to and the millisecond delay between consecutive rounds of sensors' sampling. When the parameters are not specified, Swift Fox will assign the default values for these parameters according to the module's definition in the Swift Fox library file. For example, the TelosbSensors application module definition is specified in the Fennec Fox standard library, in [src/support/sfc/fennec.sfl](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/sfc/fennec.sfl) file: 
+
+```
+use application telosSens $(FENNEC_FOX_LIB)/Application/tests/TelosbSensors (
+		uint16_t dest = 0,
+		uint16_t sampling_rate = 1024)
+```
+From this definition we learn that the application takes two parameters, which default values are 0 and 1024. Importantly, from this module definition we also learn the names of the paramerets. We need to know those names to be able to **get** and **set** values of these variables from the module's implementation level. In the module's implementation, the parameters are accessible through the _Params_ interface, which complete name is defined as **< module_name >Params**.  For example, the TelosbSensors application module wires to TelosbSensorsParams interface.
+
+```
+uses interface TelosbSensorsParams;
+```
+
+This interface will provide get and set function to the parameter variables, following the syntax:
+
+```
+< get >_< variable name >
+```
+
+and
+
+```
+< set >_< variable_name >
+```
+
+Therefore, in the [TelosbSensorsP.nc](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/TelosbSensors/TelosbSensorsP.nc) module implementation file we see call to the Parameter interface such as;
+
+```
+call TelosbSensorsParams.get_dest()
+```
+
+or 
+
+```
+call TelosbSensorsParams.get_sampling_rate()
+```
