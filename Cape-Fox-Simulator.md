@@ -89,7 +89,7 @@ TelosbSensorsP.ReadLight -> CapeLightC.Read16;
 #endif
 ```
 
-The 
+From this code we learn the following. First, the application's implementation module [TelosbSensorsP.nc](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/TelosbSensors/TelosbSensorsP.nc) is using ReadHumidity, ReadTemperature, and ReadLight interfaces to connect to the sensors. Each of those interfaces is of type Read<uint16_t>. The ```#indef TOSSIM``` and ```#else   ... #endif```
 
 Let's say that the above Swift Fox program is saved in a file called _telosB_cape.sfp_. Then, we can compile this program as follows:
 
