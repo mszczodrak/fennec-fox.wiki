@@ -135,5 +135,6 @@ state simple_sim { count }
 start simple_sim
 ```
 
+This code is a modified version of the code example presented above, with the _telosSens_ application substituted with _counter_ Fennec Fox application module. [This application](https://github.com/mszczodrak/fennec-fox/tree/master/src/Application/tests/Counter) instead of sending sensor measurements to the destination node, it sends a message with a counter that is increased by 1 after each transmission.
 
 ![Cape Fox Simulator](images/cape_architecture.png)
