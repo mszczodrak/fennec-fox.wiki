@@ -115,4 +115,25 @@ One can create its own simulated network topologies by following TOSSIM tutorial
 
 ### Simulation Examples
 
+**Fast Simulation**. First we look how to run a fast Cape Fox simulation. In the first example, we use the following Swift Fox program:
+
+```
+uint16_t dest_node = 2
+uint16_t src_node = 0xFFFF
+
+configuration count {
+                        counter(10, 1024, src_node, dest_node)
+                        ctp(dest_node)
+                        csmaca(dest_node, 0, 10, 10, 1, 1, 1)
+                        # always ON, delay_after_receive, backoff, min_backoff
+                        # ack, cca, crc
+                        cape()
+}
+
+state simple_sim { count }
+
+start simple_sim
+```
+
+
 ![Cape Fox Simulator](images/cape_architecture.png)
