@@ -169,7 +169,40 @@ These parameters say that the simulator should record all **dbg()** statements f
 
 The fastSim.py also sets the network topology to a 2-by-2 grid, with total of 4 motes. The radio noise simulation follows the model from the casino.txt file, and the simulation runs for 200 seconds.
 
+After running the simulation:
+```
+user@linux $ ./fastSim.py
+```
+we will find dbg statements in [src/support/cape/sim/results](https://github.com/mszczodrak/fennec-fox/tree/master/src/support/cape/sim/results) folder. A sample set of dbg logs may look like this:
 
+```
+         0 000 000 NODE (0000): ctpP SplitControl.start()
+         0 000 000 NODE (0000): CtpRoutingEngineP StdControl.start()
+         0 000 000 NODE (0000): ctpP SplitControl.start() - root: 2
+         0 000 000 NODE (0000): Counter SplitControl.start()
+         0 000 000 NODE (0000): Counter starting delay: 10240
+         0 000 000 NODE (0000): Counter starting src: 65535  dest: 2
+         0 020 000 NODE (0001): ctpP SplitControl.start()
+         0 020 000 NODE (0001): CtpRoutingEngineP StdControl.start()
+         0 020 000 NODE (0001): ctpP SplitControl.start() - root: 2
+         0 020 000 NODE (0001): Counter SplitControl.start()
+         0 020 000 NODE (0001): Counter starting delay: 10240
+         0 020 000 NODE (0001): Counter starting src: 65535  dest: 2
+         0 040 000 NODE (0002): ctpP SplitControl.start()
+         0 040 000 NODE (0002): CtpRoutingEngineP StdControl.start()
+         0 040 000 NODE (0002): ctpP SplitControl.start() - root: 2
+         0 040 000 NODE (0002): Counter SplitControl.start()
+         0 040 000 NODE (0002): Counter starting delay: 10240
+         0 040 000 NODE (0002): Counter starting src: 65535  dest: 2
+         0 060 000 NODE (0003): ctpP SplitControl.start()
+         0 060 000 NODE (0003): CtpRoutingEngineP StdControl.start()
+         0 060 000 NODE (0003): ctpP SplitControl.start() - root: 2
+         0 060 000 NODE (0003): Counter SplitControl.start()
+         0 060 000 NODE (0003): Counter starting delay: 10240
+         0 060 000 NODE (0003): Counter starting src: 65535  dest: 2
+         0 110 351 NODE (0000): Network CTP send beacon message
+```
+where the first column is the simulated time (<minutes> <seconds> <milliseconds>), followed by the mote address and followed by the dbg statement.
 
 
 
