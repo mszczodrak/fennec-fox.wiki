@@ -239,8 +239,25 @@ Because _telosSens_ application sends messages over the serial connection, we ca
 user@linux $ ./UARTGateway.py
 ```
 
-This will connect to the network port at the computer that runs the simulation. On this connection, the script will receive serial messages and parse them according to the message structure definition specified in the [TelosbSensors.h](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/TelosbSensors/TelosbSensors.h) TelosbSensors application.
+This will connect to the network port at the computer that runs the simulation. On this connection, the script will receive serial messages and parse them according to the message structure definition specified in the [TelosbSensors.h](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/TelosbSensors/TelosbSensors.h) TelosbSensors application. The following are examples of the output printed by the UARTGateway.py script:
 
+```
+1393206961.47 1 0 0 0 0
+Message <TelosbMsg> 
+  [seq=0x0]
+  [src=0x2]
+  [hum=0x0]
+  [temp=0x0]
+  [light=0x0]
+
+1393206962.17 2 0 0 0 0
+Message <TelosbMsg> 
+  [seq=0x0]
+  [src=0x3]
+  [hum=0x0]
+  [temp=0x0]
+  [light=0x0]
+```
 
 
 
