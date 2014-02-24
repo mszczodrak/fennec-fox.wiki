@@ -98,12 +98,12 @@ user@linux $ sfc telosB_cape.sfp
 user@linux $ fennec micaz cape
 ```
 
-The second line follows the TOSSIM compilation, which targets micaz architecture. 
+The second line follows the TOSSIM compilation procedure, which targets micaz architecture. 
 
 Once the program is compiled we can run the simulation. 
-In the [src/support/cape/sim](https://github.com/mszczodrak/fennec-fox/tree/master/src/support/cape/sim) directory there is a set of Python scripts examples that can run a simulation. These Python scripts follow the [TOSSIM simulation model](http://tinyos.stanford.edu/tinyos-wiki/index.php/TOSSIM), i.e. the scripts use the same mechanisms to generate the simulated network topology, create wireless communication noise traces, and to inspect each simulated mote status. 
+In the [src/support/cape/sim](https://github.com/mszczodrak/fennec-fox/tree/master/src/support/cape/sim) directory there is a set of Python script examples that can run a simulation. These Python scripts follow the [TOSSIM simulation model](http://tinyos.stanford.edu/tinyos-wiki/index.php/TOSSIM), i.e. the scripts use the same mechanisms to: generate the simulated network topology, create wireless communication noise traces, and inspect each simulated mote status. 
 
-When entering the [src/support/cape/sim](https://github.com/mszczodrak/fennec-fox/tree/master/src/support/cape/sim) directory for the first time, run make to create various network topologies and noise traces:
+When entering the [src/support/cape/sim](https://github.com/mszczodrak/fennec-fox/tree/master/src/support/cape/sim) directory for the first time, run _make_ to create various network topologies and noise traces:
 
 ```
 user@linux $ pwd 
@@ -135,7 +135,7 @@ state simple_sim { count }
 start simple_sim
 ```
 
-This code is a modified version of the code example presented above, with the _telosSens_ application substituted with _counter_ Fennec Fox application module. [This application](https://github.com/mszczodrak/fennec-fox/tree/master/src/Application/tests/Counter) instead of sending sensor measurements to the destination node, it sends a message with a counter that is increased by 1 after each transmission. If we save this program in _counter_cape.sfp_ file, then we can compile it as follows:
+This code is a modified version of the code example presented above, with the _telosSens_ application substituted with _counter_ Fennec Fox application module. [This application](https://github.com/mszczodrak/fennec-fox/tree/master/src/Application/tests/Counter) instead of sending sensor measurements to the destination node, it sends a message with a counter that is increased by 1 after each transmission. If we save this program in counter_cape.sfp file, then we can compile it as follows:
 
 ```
 user@linux $ sfc counter_cape.sfp
@@ -157,7 +157,7 @@ Which will run the Cape Fox simulator, following the [fastSim.py](https://github
 		self.cape.setSimulationTime(200)
 ```
 
-These parameters say that the simulator should record all **dbg()** statements from the tested embedded firmware that are send to "Application" and "Network". For example, in [src/Application/tests/Counter/CounterP.nc](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/Counter/CounterP.nc) we see for example the following lines of code:
+These parameters say that the simulator should record all **dbg()** statements from the tested embedded firmware that are send to _Application_ and _Network_ debugging channels. For example, in [src/Application/tests/Counter/CounterP.nc](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/Counter/CounterP.nc) we see the following lines of code:
 
 ```
 	dbg("Application", "Counter SplitControl.start()");
@@ -205,7 +205,7 @@ we will find dbg statements in [src/support/cape/sim/results](https://github.com
 where the first column is the simulated time (< minutes > < seconds > < milliseconds >), followed by the mote address and followed by the dbg statement.
 
 
-**Real-Time Simulation**. In this example we will run a real-time simulation. First, we will simulate a network with one mote attached to a PC. Then, we will enhance this example with a simulation that feeds sensor measurements.
+**Real-Time Simulation**. In this example we will run a real-time simulation. First, we will simulate a network with motes collecting sensor measurements in a real-time, and with the sink node sending the sensors' reports to serial interface also in the real-time. Then, we will enhance this example with a simulation that remotely feeds sensor measurements into the simulator running in real-time.
 
 We can reuse the Swift Fox code that collects sensors' measurements from TelosB motes. This program looked as follows:
 
