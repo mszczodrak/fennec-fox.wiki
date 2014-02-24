@@ -10,7 +10,7 @@ Besides TOSSIM functionality, Cape Fox also provides:
 
 The Cape Fox source code comes with Fennec Fox. It is located in [src/support/cape](https://github.com/mszczodrak/fennec-fox/tree/master/src/support/cape). Examples of the simulator control scripts can be found in **sim** directory.
 
-Testing and debugging embedded firmware running on a network of motes can be time consuming. Many software design decisions and implementation issues can be evaluated and corrected while running the code in a simulator. The following steps how to test a Swift Fox program collecting sensor measurements over a multihop mesh network at a mote that forwards all the sensor measurements to a PC. The figure below shows a sketch of the target system that we want to implement.
+Testing and debugging embedded firmware running on a network of motes can be time consuming. Many software design decisions and implementation issues can be evaluated and corrected while running the code in a simulator. The following steps show how to test a Swift Fox program collecting sensor measurements over a multihop mesh network at a mote that forwards all the sensor measurements to a PC. The figure below shows a sketch of the target system that we want to implement.
 
 ![Target System Architecture](images/target_hardware.png)
 
