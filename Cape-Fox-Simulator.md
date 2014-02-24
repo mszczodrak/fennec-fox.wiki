@@ -56,7 +56,7 @@ state test { sense }
 start test
 ```
 
-Noticed the difference on the radio layer of the sense network process: instead of using the cc2420() radio driver, the process runs on the **cape()** radio driver, a code that simulated wireless communication.
+Noticed the difference on the radio layer of the sense network process: instead of using the cc2420() radio driver, the process runs on the **cape()** radio driver, a code that links to the simulator's model of wireless communication.
 Switching the radio driver from the one specific to the target platform architecture into the cape() is all it is needed to let the Swift Fox program to be successfully tested in the Cape Fox simulator. Thus, now we can imagine that instead of running actual wireless network, we simulate a network as the one shown on the figure below.
 
 ![Simulated System Architecture](images/target_sim.png)
