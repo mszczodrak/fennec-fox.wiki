@@ -55,6 +55,69 @@ More information about Swift Fox programs (syntax and semantics) can be found [h
 
 If we [compile this Swift Fox program](https://github.com/mszczodrak/swift-fox/wiki/Compiling) and then [compile it to the Telosb platform](https://github.com/mszczodrak/fennec-fox/wiki/Compiling) with mote address 1, then the mote will start reporting sensor measurements over the serial interface. In [the _teslosSens_ documentation we read](https://github.com/mszczodrak/fennec-fox/tree/master/src/Application/tests/TelosbSensors) that this application sends sensor measurements first to the network, not do the serial interface. But because it runs on the _nullNet_ network module, this very simple/primitive network layer recognizes that the destination address where the sensor measurements should be sent to is 1 (this mote), instead of sending packet to MAC, it signals back to the application layer the receive event.
 
+Assuming that the above code is saved in a file called simple_telos.sfp, then the following steps will make one TelosB mote to send sensor measurements over the serial:
+
+```
+user@linux $ sfc simple_telosb.sfp
+```
+
+will compile the simple_telos.sfp Swift Fox program. Then, after attaching TelosB mote to PC through a USB port, the following will compile the code into telosB platform and install it on the hardware: 
+
+```
+user@linux $ fennec telosb install,0
+```
+
+After this step, we should be able to print the sensors' measurements packet on the Linux shell. Assuming that the TelosB mote is attached to USB at /dev/ttyUSB0, we can either use the [TelosbSensors application python script](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/TelosbSensors/TelosbSerial.py) to read messages from the serial interface and parse them: 
+
+```
+user@linux $ cd src/Application/tests/TelosbSensors
+user@linux $ ./TelosbSerial.py serial@/dev/ttyUSB0:115200
+```
+
+which will print messages looking like this:
+
+```
+1393261400.57 1 0 377 7062 206
+Message <TelosbMsg> 
+  [seq=0x0]
+  [src=0x1]
+  [hum=0x17a]
+  [temp=0x1b9b]
+  [light=0xcd]
+
+1393261401.57 1 0 378 7067 205
+Message <TelosbMsg> 
+  [seq=0x0]
+  [src=0x1]
+  [hum=0x17a]
+  [temp=0x1b96]
+  [light=0xce]
+
+1393261402.57 1 0 378 7062 206
+Message <TelosbMsg> 
+  [seq=0x0]
+  [src=0x1]
+  [hum=0x17a]
+  [temp=0x1b9a]
+  [light=0xcd]
+```
+
+or we can use TinyOS' Java tools to print raw serial messages:
+
+```
+user@linux $ java net.tinyos.tools.Listen -comm serial@/dev/ttyUSB0:115200
+```
+
+which will print raw bytes of the packets sent from a mote to PC over USB, looking like this:
+
+```
+00 FF FF 00 00 0C 00 64 00 00 00 00 00 01 01 7C 1B 98 01 06 
+00 FF FF 00 00 0C 00 64 00 00 00 00 00 01 01 82 1B 9A 00 CC 
+00 FF FF 00 00 0C 00 64 00 00 00 00 00 01 01 88 1B 9A 00 CB 
+00 FF FF 00 00 0C 00 64 00 00 00 00 00 01 01 8A 1B 96 00 CC 
+00 FF FF 00 00 0C 00 64 00 00 00 00 00 01 01 90 1B 96 00 CE 
+```
+
 ### Single Network Process with Wireless Mesh Network
 
 In the following example, let's advance the previous Swift Fox program, by adding real network communication to the _telosSens_ application execution. This time, when the application will send a packet with a sensor measurements to some destination mote, the destination mote will receive that packet. One example of such system is shown on the figure below. There are 5 TelosB motes sending sensor measurements over the radio. By programming the right most mote, which is attached to PC over USB, with ID 75, the PC will receive sensor measurements from all the other motes in the network. Make sure that the other motes have different IDs; e.g 71, 72, 73, and 74.
