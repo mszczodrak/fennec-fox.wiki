@@ -87,7 +87,7 @@ and
 < set >_< variable_name >
 ```
 
-Therefore, in the [TelosbSensorsP.nc](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/TelosbSensors/TelosbSensorsP.nc) module implementation file we see call to the Parameter interface such as;
+Therefore, in the [TelosbSensorsP.nc](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/TelosbSensors/TelosbSensorsP.nc) module implementation file we see calls to the Parameter interface such as;
 
 ```
 call TelosbSensorsParams.get_dest()
