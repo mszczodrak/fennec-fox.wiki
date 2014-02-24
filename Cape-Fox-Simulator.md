@@ -205,12 +205,41 @@ we will find dbg statements in [src/support/cape/sim/results](https://github.com
 where the first column is the simulated time (< minutes > < seconds > < milliseconds >), followed by the mote address and followed by the dbg statement.
 
 
+**Real-Time Simulation**. In this example we will run a real-time simulation. First, we will simulate a network with one mote attached to a PC. Then, we will enhance this example with a simulation that feeds sensor measurements.
 
+We can reuse the Swift Fox code that collects sensors' measurements from TelosB motes. This program looked as follows:
 
+```
+configuration sense { telosSens(1, 1024)
+                        ctp(1)
+                        csmaca(1, 0, 10, 10, 1, 1, 1)
+                        # always ON, delay_after_receive, backoff, min_backoff
+                        # ack, cca, crc
+                        cape()
+                        }
 
+state test { sense }
 
+start test
+```
 
+After compiling this code, we can run a real-time simulation using the [realTimeSim.py](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/cape/sim/realTimeSim.py) Python script.
 
+In one window shell, we run the script as follows:
+
+```
+user@linux $ ./realTimeSim.py
+```
+
+This will run the simulation, with the simulate time advancing according to the real clock of the computer that runs the simulation. During the execution, all _dbg_ channels that are enabled will be generating log statements in the results directory.
+
+Because _telosSens_ application sends messages over the serial connection, we can see those messages by running another Python script that connects to the TinyOS serial forwarder set up by the Cape Fox simulator. In the second window shell, we run Python script that follows TinyOS's API of connecting to Serial Forwarder:
+
+```
+user@linux $ ./UARTGateway.py
+```
+
+This will connect to the network port at the computer that runs the simulation. On this connection, the script will receive serial messages and parse them according to the message structure definition specified in the [TelosbSensors.h](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/TelosbSensors/TelosbSensors.h) TelosbSensors application.
 
 
 
