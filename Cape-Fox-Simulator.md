@@ -207,7 +207,7 @@ where the first column is the simulated time (< minutes > < seconds > < millisec
 
 **Real-Time Simulation**. In this example we will run a real-time simulation. First, we will simulate a network with motes collecting sensor measurements in a real-time, and with the sink node sending the sensors' reports to serial interface also in the real-time. Then, we will enhance this example with a simulation that remotely feeds sensor measurements into the simulator running in real-time.
 
-We can reuse the Swift Fox code that collects sensors' measurements from TelosB motes. This program looked as follows:
+We can reuse the Swift Fox code that collects sensors' measurements from TelosB motes. This program looks as follows:
 
 ```
 configuration sense { telosSens(1, 1024)
@@ -231,7 +231,7 @@ In one window shell, we run the script as follows:
 user@linux $ ./realTimeSim.py
 ```
 
-This will run the simulation, with the simulate time advancing according to the real clock of the computer that runs the simulation. During the execution, all _dbg_ channels that are enabled will be generating log statements in the results directory.
+This will run the simulation, with the simulate time advancing according to the real clock of the computer that runs the simulation. During the execution, all _dbg_ channels that are enabled will be generating log statements in the _results_ directory.
 
 Because _telosSens_ application sends messages over the serial connection, we can see those messages by running another Python script that connects to the TinyOS serial forwarder set up by the Cape Fox simulator. In the second window shell, we run [UARTGateway.py](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/cape/sim/UARTGateway.py) Python script that follows TinyOS's API of connecting to Serial Forwarder:
 
@@ -259,21 +259,21 @@ Message <TelosbMsg>
   [light=0x0]
 ```
 
-In this example, Cape Fox simulated create a set of sensors' measurements. However, we can also set the sensors' measurements by ourselves. With realTimeSim.py script running in one window
+In this simulation, at run-time Cape Fox generated a set of sensors' measurements. However, we can also set the sensors' measurements by ourselves. With realTimeSim.py script running in one window to create an instance of the Cape Fox simulation:
 
 ```
 user@linux $ ./realTimeSim.py
 ```
 
-and UARTGateway.py script running in another window
+and UARTGateway.py script running in another window to collect serial messages sent from the simulated motes:
 
 ```
 user@linux $ ./UARTGateway.py
 ```
 
-we open a third shell window to run a script that will send in real-time sensor' measurements into the running Cape Fox simulator. 
+we open a third shell window to run a script that will send in real-time sensor' measurements into the Cape Fox simulator. 
 
-The [sensorDataInsert.py](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/cape/sim/sensorDataInsert.py) Python script shows an example of real-time data trace insert. The following code shows the steps when the sensors' measurements are sent to the simulator, and where the new sensor traces are generated:
+The [sensorDataInsert.py](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/cape/sim/sensorDataInsert.py) Python script shows an example of real-time data trace insertion. The following code shows the steps for the sensors' measurements to be sent to the simulator, and also shows how the new sensor traces are generated:
 
 ```
 
