@@ -75,7 +75,7 @@ From this definition we learn that the application takes two parameters, which d
 uses interface TelosbSensorsParams;
 ```
 
-This interface will provide get and set function to the parameter variables, following the syntax:
+This interface will provide **get** and **set** function to the parameter variables, following the syntax:
 
 ```
 < get >_< variable name >
