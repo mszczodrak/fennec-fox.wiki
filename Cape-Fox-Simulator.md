@@ -202,7 +202,7 @@ we will find dbg statements in [src/support/cape/sim/results](https://github.com
          0 060 000 NODE (0003): Counter starting src: 65535  dest: 2
          0 110 351 NODE (0000): Network CTP send beacon message
 ```
-where the first column is the simulated time (<minutes> <seconds> <milliseconds>), followed by the mote address and followed by the dbg statement.
+where the first column is the simulated time (< minutes > < seconds > < milliseconds >), followed by the mote address and followed by the dbg statement.
 
 
 
