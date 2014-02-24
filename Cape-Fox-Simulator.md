@@ -1,4 +1,4 @@
-Cape Fox is a simulator, build as an extension to TinyOS's [TOSSIM](http://tinyos.stanford.edu/tinyos-wiki/index.php/TOSSIM) simulator. 
+Cape Fox is a simulator build as an extension to TinyOS's [TOSSIM](http://tinyos.stanford.edu/tinyos-wiki/index.php/TOSSIM) simulator. 
 
 Besides TOSSIM functionality, Cape Fox also provides:
 
