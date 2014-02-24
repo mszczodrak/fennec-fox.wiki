@@ -103,4 +103,15 @@ The second line follows the TOSSIM compilation, which targets micaz architecture
 Once the program is compiled we can run the simulation. 
 In the [src/support/cape/sim](https://github.com/mszczodrak/fennec-fox/tree/master/src/support/cape/sim) directory there is a set of Python scripts examples that can run a simulation. These Python scripts follow the [TOSSIM simulation model](http://tinyos.stanford.edu/tinyos-wiki/index.php/TOSSIM), i.e. the scripts use the same mechanisms to generate the simulated network topology, create wireless communication noise traces, and to inspect each simulated mote status. 
 
+When entering the [src/support/cape/sim](https://github.com/mszczodrak/fennec-fox/tree/master/src/support/cape/sim) directory for the first time, run make to create various network topologies and noise traces:
+
+```
+user@linux $ pwd 
+.../src/support/cape/sim
+user@linux $ make
+```
+
+One can create its own simulated network topologies by following TOSSIM tutorial and using the tools to [build network topologies for TOSSIM](http://www.tinyos.net/tinyos-2.x/doc/html/tutorial/usc-topologies.html).
+
+
 ![Cape Fox Simulator](images/cape_ )
