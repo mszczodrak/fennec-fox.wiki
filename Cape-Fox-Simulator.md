@@ -71,6 +71,6 @@ user@linux $ fennec micaz cape
 The second line follows the TOSSIM compilation, which targets micaz architecture. 
 
 Once the program is compiled we can run the simulation. 
-In the [src/support/cape/sim](https://github.com/mszczodrak/fennec-fox/tree/master/src/support/cape/sim) directory there is a set of Python scripts examples that can run a simulation. 
+In the [src/support/cape/sim](https://github.com/mszczodrak/fennec-fox/tree/master/src/support/cape/sim) directory there is a set of Python scripts examples that can run a simulation. These Python scripts follow the [TOSSIM simulation model](http://tinyos.stanford.edu/tinyos-wiki/index.php/TOSSIM), i.e. the scripts use the same mechanisms to generate the simulated network topology, create wireless communication noise traces, and to inspect each simulated mote status. 
 
 ![Cape Fox Simulator](images/cape_ )
