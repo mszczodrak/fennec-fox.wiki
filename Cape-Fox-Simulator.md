@@ -14,7 +14,7 @@ Testing and debugging embedded firmware running on a network of motes can be tim
 
 ![Target System Architecture](images/target_hardware.png)
 
-The system presented of the figure above can be programmed in Swift Fox with the following code:
+The system presented on the figure above can be programmed in Swift Fox with the following code:
 
 ```
 configuration sense { telosSens(5, 1024)
