@@ -115,4 +115,4 @@ One can create its own simulated network topologies by following TOSSIM tutorial
 
 ### Simulation Examples
 
-![Cape Fox Simulator](images/cape_ )
+![Cape Fox Simulator](images/cape_architecture.png)
