@@ -89,7 +89,9 @@ TelosbSensorsP.ReadLight -> CapeLightC.Read16;
 #endif
 ```
 
-From this code we learn the following. First, the application's implementation module [TelosbSensorsP.nc](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/TelosbSensors/TelosbSensorsP.nc) is using ReadHumidity, ReadTemperature, and ReadLight interfaces to connect to the sensors. Each of those interfaces is of type Read<uint16_t>. The ```#indef TOSSIM``` and ```#else   ... #endif```
+From this code we learn the following. First, the application's implementation module [TelosbSensorsP.nc](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/TelosbSensors/TelosbSensorsP.nc) is using ReadHumidity, ReadTemperature, and ReadLight interfaces to connect to the sensors. Each of those interfaces is of type Read<uint16_t>. The ```#ifndef TOSSIM``` and ```#else   ... #endif``` are include guards that specify when the application module should wire to actual sensors' drivers and when it should wire into simulated sensor drivers. When the code is not compiled into TOSSIM simulator, the module wires to SensirionSht11C and HamamatsuS10871TsrC sensors' drivers. When the code is compiled for simulation, the TelosbSensorsP.nc wires into generic simulated Cape Fox data input streams [CapeInputC](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/cape/src/CapeInputC.nc). 
+
+
 
 Let's say that the above Swift Fox program is saved in a file called _telosB_cape.sfp_. Then, we can compile this program as follows:
 
