@@ -61,6 +61,8 @@ Switching the radio driver from the one specific to the target platform architec
 
 ![Simulated System Architecture](images/target_sim.png)
 
+Another difference between the actual system deployment and the simulated network scenario is the sensor data generation. In the real deployment, the embedded firmware accesses the hardware sensors to get the measurements, while in the simulated system, the sensor measurements are fed into the simulator. 
+
 Let's say that the above Swift Fox program is saved in a file called _telosB_cape.sfp_. Then, we can compile this program as follows:
 
 ```
