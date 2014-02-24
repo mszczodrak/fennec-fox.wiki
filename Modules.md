@@ -69,7 +69,7 @@ use application telosSens $(FENNEC_FOX_LIB)/Application/tests/TelosbSensors (
 		uint16_t dest = 0,
 		uint16_t sampling_rate = 1024)
 ```
-From this definition we learn that the application takes two parameters, which default values are 0 and 1024. Importantly, from this module definition we also learn the names of the paramerets. We need to know those names to be able to **get** and **set** values of these variables from the module's implementation level. In the module's implementation, the parameters are accessible through the _Params_ interface, which complete name is defined as **< module_name >Params**.  For example, the TelosbSensors application module wires to TelosbSensorsParams interface.
+From this definition we learn that the application takes two parameters, which default values are 0 and 1024. Importantly, from this module definition we also learn the names of the parameters. We need to know those names to be able to **get** and **set** values of these variables from the module's implementation level. In the module's implementation, the parameters are accessible through the _Params_ interface, which complete name is defined as **< module_name >Params**.  For example, the TelosbSensors application module wires to TelosbSensorsParams interface.
 
 ```
 uses interface TelosbSensorsParams;
