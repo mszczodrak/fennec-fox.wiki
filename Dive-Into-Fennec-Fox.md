@@ -120,6 +120,8 @@ which will print raw bytes of the packets sent from a mote to PC over USB, looki
 
 ### Single Network Process with Wireless Mesh Network
 
+**Sensor Data Collection**
+
 In the following example, let's advance the previous Swift Fox program, by adding real network communication to the _telosSens_ application execution. This time, when the application will send a packet with a sensor measurements to some destination mote, the destination mote will receive that packet. One example of such system is shown on the figure below. There are 5 TelosB motes sending sensor measurements over the radio. By programming the right most mote, which is attached to PC over USB, with ID 75, the PC will receive sensor measurements from all the other motes in the network. Make sure that the other motes have different IDs; e.g 71, 72, 73, and 74.
 
 ![TelosB Sensor Network Collection](images/target_hardware.png)
@@ -159,3 +161,24 @@ In the presented examples we have seen two different Swift Fox programs. In thos
 We have seen one example of an application module: _telosSens_. The nesC implementation of this application module can be found [here](https://github.com/mszczodrak/fennec-fox/tree/master/src/Application/tests/TelosbSensors). We have seen two examples of network modules: [nullNet](https://github.com/mszczodrak/fennec-fox/tree/master/src/Network/nullNet) and [ctp](https://github.com/mszczodrak/fennec-fox/tree/master/src/Network/ctp). Similarly, we can browse [Fennec Fox source code](https://github.com/mszczodrak/fennec-fox/tree/master/src) to find other application, network, MAC, and radio modules that are part of the Fennec Fox standard library. 
 
 [More information about modules and how to program them can be found here.](https://github.com/mszczodrak/fennec-fox/wiki/Modules)
+
+**Data Dissemination**
+
+In another example we look how to disseminate data from one mote in the network to the rest of the nodes in the network. 
+
+```
+uint16_t src_node = 3
+
+configuration disseminate { counter(20, 1024, src_node, src_node)
+                        trickle(1, 1024, 1, 6)
+                        csmaca(src_node, 0, 10, 10, 1, 1, 1)
+                        # always ON, delay_after_receive, backoff, min_backoff
+                        # ack, cca, crc
+                        cc2420(26, 31, 1, 1)
+                        # channel, power, ack, crc
+                        }
+
+state test { disseminate }
+
+start test
+```
