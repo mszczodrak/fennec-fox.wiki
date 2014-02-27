@@ -164,7 +164,9 @@ We have seen one example of an application module: _telosSens_. The nesC impleme
 
 **Data Dissemination**
 
-In another example we look how to disseminate data from one mote in the network to the rest of the nodes in the network. 
+In another example we look how to disseminate data from one mote in the network to the rest of the motes in the network. We will use the following Fennec Fox modules: at the application layer we run [counter](https://github.com/mszczodrak/fennec-fox/tree/master/src/Application/tests/Counter) application, which periodically sends a message with a number that is increased after each message transmission; at the network layer we run [trickle](https://github.com/mszczodrak/fennec-fox/tree/master/src/Network/trickle), a network protocol that is direct implementation of the [Trickle algorithm](http://dl.acm.org/citation.cfm?id=1251177); and on the MAC and Radio layers we will use the same modules as in the previous example: csmaca and cc2420.
+
+The following Swift Fox implements a single process that disseminates messages from one mote (here it is the src_node set to ID 3) to all the motes in the network.
 
 ```
 uint16_t src_node = 3
