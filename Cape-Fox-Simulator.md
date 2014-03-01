@@ -207,6 +207,12 @@ where the first column is the simulated time (< minutes > < seconds > < millisec
 
 **Real-Time Simulation**. In this example we will run a real-time simulation. First, we will simulate a network with motes collecting sensor measurements in a real-time, and with the sink node sending the sensors' reports to serial interface also in the real-time. Then, we will enhance this example with a simulation that remotely feeds sensor measurements into the simulator running in real-time.
 
+Real-Time simulations are particularly important in developing and testing Cyber-Physical Systems. For example, we might want to build a Cyber-Physical Systems as shows on the figure below:
+
+![Target Cyber-Physical System](images/cape_target.png)
+
+![Simulated Cyber-Physical System](images/cape_simulated.png)
+
 We can reuse the Swift Fox code that collects sensors' measurements from TelosB motes. This program looks as follows:
 
 ```
