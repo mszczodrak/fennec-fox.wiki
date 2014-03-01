@@ -207,13 +207,18 @@ where the first column is the simulated time (< minutes > < seconds > < millisec
 
 **Real-Time Simulation**. In this example we will run a real-time simulation. First, we will simulate a network with motes collecting sensor measurements in a real-time, and with the sink node sending the sensors' reports to serial interface also in the real-time. Then, we will enhance this example with a simulation that remotely feeds sensor measurements into the simulator running in real-time.
 
-Real-Time simulations are particularly important in developing and testing Cyber-Physical Systems. For example, we might want to build a Cyber-Physical Systems as shows on the figure below:
+Real-Time simulations are particularly important in developing and testing Cyber-Physical Systems. For example, we might want to build a Cyber-Physical System as the shows on the figure below:
 
 ![Target Cyber-Physical System](images/cape_target.png)
 
-![Simulated Cyber-Physical System](images/cape_simulated.png)
+In the figure above, we show a control system, with a controller actuating on a plant. The controller makes its decisions based on the sensors' measurements that are collected by a Wireless Sensor Network.
 
-We can reuse the Swift Fox code that collects sensors' measurements from TelosB motes. This program looks as follows:
+Before we deploy a Cyber-Physical System, we might want to test the implementation of the Wireless Sensor Network together with the implementation of a controller actuating on a model of a plant. During the system simulation the model of the plan generates sensors measurements that are fed into the Cape Fox simulator, as shown on the figure below.
+
+![Simulated Cyber-Physical System](images/cape_simulation.png)
+
+In the following example, we look how to simulate a Cyber-Physical System, where Wireless Sensor Network collects measurements from the sensors located on the TelosB motes.
+We can reuse the previous Swift Fox code that collects sensors' measurements from TelosB motes. This program looks as follows:
 
 ```
 configuration sense { telosSens(1, 1024)
