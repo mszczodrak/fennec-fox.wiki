@@ -270,7 +270,17 @@ Message <TelosbMsg>
   [light=0x0]
 ```
 
-In this simulation, at run-time Cape Fox generated a set of sensors' measurements. However, we can also set the sensors' measurements by ourselves. With realTimeSim.py script running in one window to create an instance of the Cape Fox simulation:
+In this simulation, at run-time Cape Fox generated a set of sensors' measurements. The sensors' measurements are computed by the _simulatedData_ function, implemented as follows:
+
+```
+uint32_t simulateData(uint16_t node_id, uint8_t io_id, long long int time_val) {
+	return (io_id + 1) * SIN_AMPLITUDE * sin(time_val * (node_id + 1));
+}
+```
+
+where SIN_AMPLITUDE is set to 10000.
+
+We can also set the sensors' measurements by ourselves. With realTimeSim.py script running in one window to create an instance of the Cape Fox simulation:
 
 ```
 user@linux $ ./realTimeSim.py
