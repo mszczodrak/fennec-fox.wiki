@@ -113,9 +113,11 @@ user@linux $ make
 
 One can create its own simulated network topologies by following TOSSIM tutorial and using the tools to [build network topologies for TOSSIM](http://www.tinyos.net/tinyos-2.x/doc/html/tutorial/usc-topologies.html).
 
-### Simulation Examples
+## Simulation Examples
 
-**Fast Simulation**. First we look how to run a fast Cape Fox simulation. In the first example, we use the following Swift Fox program:
+### Fast Simulation
+
+First we look how to run a fast Cape Fox simulation. In the first example, we use the following Swift Fox program:
 
 ```
 uint16_t dest_node = 2
@@ -205,7 +207,9 @@ we will find dbg statements in [src/support/cape/sim/results](https://github.com
 where the first column is the simulated time (< minutes > < seconds > < milliseconds >), followed by the mote address and followed by the dbg statement.
 
 
-**Real-Time Simulation**. In this example we will run a real-time simulation. First, we will simulate a network with motes collecting sensor measurements in a real-time, and with the sink node sending the sensors' reports to serial interface also in the real-time. Then, we will enhance this example with a simulation that remotely feeds sensor measurements into the simulator running in real-time.
+### Real-Time Simulation
+
+In this example we will run a real-time simulation. First, we will simulate a network with motes collecting sensor measurements in a real-time, and with the sink node sending the sensors' reports to serial interface also in the real-time. Then, we will enhance this example with a simulation that remotely feeds sensor measurements into the simulator running in real-time.
 
 Real-Time simulations are particularly important in developing and testing Cyber-Physical Systems. For example, we might want to build a Cyber-Physical System as the shows on the figure below:
 
@@ -280,7 +284,8 @@ uint32_t simulateData(uint16_t node_id, uint8_t io_id, long long int time_val) {
 
 where SIN_AMPLITUDE is set to 10000.
 
-**RealTime Simulation with Remotely Simulated Sensor Measurements**
+### RealTime Simulation with Remotely Simulated Sensor Measurements
+
 We can also set the sensors' measurements by ourselves. With realTimeSim.py script running in one window to create an instance of the Cape Fox simulation:
 
 ```
@@ -362,7 +367,7 @@ Message <TelosbMsg>
   [light=0x1d]
 ```
 
-**RealTime Simulation with Remotely Inserted Sensor Traces**
+### RealTime Simulation with Remotely Inserted Sensor Traces
 
 
 The following figure summarized the Cape Fox architecture:
