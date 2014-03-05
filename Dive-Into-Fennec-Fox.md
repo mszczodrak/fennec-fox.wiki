@@ -64,8 +64,10 @@ user@linux $ sfc simple_telosb.sfp
 will compile the simple_telos.sfp Swift Fox program. Then, after attaching TelosB mote to PC through a USB port, the following will compile the code into telosB platform and install it on the hardware: 
 
 ```
-user@linux $ fennec telosb install,0
+user@linux $ fennec telosb install,1
 ```
+
+where the number after **install** sets the currently programmed mote address. In this example, the mote is set with the ID = 1, and in the code, all references to TOS_NODE_ID variable will return 1.
 
 After this step, we should be able to print the sensors' measurements packet on the Linux shell. Assuming that the TelosB mote is attached to USB at /dev/ttyUSB0, we can either use the [TelosbSensors application python script](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/TelosbSensors/TelosbSerial.py) to read messages from the serial interface and parse them: 
 
