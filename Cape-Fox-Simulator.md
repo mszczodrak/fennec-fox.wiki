@@ -280,6 +280,7 @@ uint32_t simulateData(uint16_t node_id, uint8_t io_id, long long int time_val) {
 
 where SIN_AMPLITUDE is set to 10000.
 
+**RealTime Simulation with Remotely Simulated Sensor Measurements**
 We can also set the sensors' measurements by ourselves. With realTimeSim.py script running in one window to create an instance of the Cape Fox simulation:
 
 ```
@@ -294,7 +295,7 @@ user@linux $ ./UARTGateway.py
 
 we open a third shell window to run a script that will send in real-time sensor' measurements into the Cape Fox simulator. 
 
-The [sensorDataInsert.py](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/cape/sim/sensorDataInsert.py) Python script shows an example of real-time data trace insertion. The following code shows the steps for the sensors' measurements to be sent to the simulator, and also shows how the new sensor traces are generated:
+The [sensorDataInsert.py](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/cape/sim/sensorSimulatedDataInsert.py) Python script shows an example of real-time data trace insertion. The following code shows the steps for the sensors' measurements to be sent to the simulator, and also shows how the new sensor traces are generated:
 
 ```
 
@@ -323,13 +324,25 @@ The [sensorDataInsert.py](https://github.com/mszczodrak/fennec-fox/blob/master/s
                 print "Humidity: %d  Temp: %d  Light: %d" % (self.hum, self.temp, self.light)
 ```
 
+In the example above, the sensor traces are coming from computing _sin_ of current time (math.sin(time.time()). After computing sensors' measurements in function __updateSensorValues(), they are sent to the Cape Fox simulator server. 
+
+By default, the Cape Fox simulator waits for the sensors' measurements on port 9003. Cape Fox expects remote TCP connection, on which it receives packets defined in [src/support/cape/src/sensor_input_pkt.h](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/cape/src/sensor_input_pkt.h):
+
+```
+struct sensor_input_pkt {
+        uint16_t node_id;        /* Mote address ID */
+        uint16_t sensor_id;      /* Sensor number on mote with address node_id */
+        uint32_t value;          /* Sensor measurement value */
+};
+```
+
 When we run this scrip:
 
 ```
-user@linux $ ./sensorDataInsert.py
+user@linux $ ./sensorSimulatedDataInsert.py
 ```
 
-We should notice the change in the messages sent over the simulated serial interface. The UARTGateway.py script should now print messages with the sensors' measurements equal to the ones inserted into the simulator by the sensorDataInsert.py script.
+We should notice the change in the messages sent over the simulated serial interface. The UARTGateway.py script should now print messages with the sensors' measurements equal to the ones inserted into the simulator by the sensorSimulatedDataInsert.py script.
 
 ```
 1393207767.66 3 0 2 12 29
@@ -348,6 +361,9 @@ Message <TelosbMsg>
   [temp=0xc]
   [light=0x1d]
 ```
+
+**RealTime Simulation with Remotely Inserted Sensor Traces**
+
 
 The following figure summarized the Cape Fox architecture:
 
