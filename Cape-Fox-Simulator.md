@@ -248,13 +248,13 @@ user@linux $ ./realTimeSim.py
 
 This will run the simulation, with the simulate time advancing according to the real clock of the computer that runs the simulation. During the execution, all _dbg_ channels that are enabled will be generating log statements in the _results_ directory.
 
-Because _telosSens_ application sends messages over the serial connection, we can see those messages by running another Python script that connects to the TinyOS serial forwarder set up by the Cape Fox simulator. In the second window shell, we run [UARTGateway.py](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/cape/sim/UARTGateway.py) Python script that follows TinyOS's API of connecting to Serial Forwarder:
+Because _telosSens_ application sends messages over the serial connection, we can see those messages by running another Python script that connects to the TinyOS serial forwarder set up by the Cape Fox simulator. In the second window shell, we run [UARTGatewayTelosb.py](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/cape/sim/UARTGatewayTelosb.py) Python script that follows TinyOS's API of connecting to Serial Forwarder:
 
 ```
-user@linux $ ./UARTGateway.py
+user@linux $ ./UARTGatewayTelosb.py
 ```
 
-This will connect to the network port at the computer that runs the simulation. On this connection, the script will receive serial messages and parse them according to the message structure definition specified in the [TelosbSensors.h](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/TelosbSensors/TelosbSensors.h) TelosbSensors application. The following are examples of the output printed by the UARTGateway.py script:
+This will connect to the network port at the computer that runs the simulation. On this connection, the script will receive serial messages and parse them according to the message structure definition specified in the [TelosbSensors.h](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/TelosbSensors/TelosbSensors.h) TelosbSensors application. The following are examples of the output printed by the UARTGatewayTelosb.py script:
 
 ```
 1393206961.47 1 0 0 0 0
@@ -292,10 +292,10 @@ We can also set the sensors' measurements by ourselves. With realTimeSim.py scri
 user@linux $ ./realTimeSim.py
 ```
 
-and UARTGateway.py script running in another window to collect serial messages sent from the simulated motes:
+and UARTGatewayTelosb.py script running in another window to collect serial messages sent from the simulated motes:
 
 ```
-user@linux $ ./UARTGateway.py
+user@linux $ ./UARTGatewayTelosb.py
 ```
 
 we open a third shell window to run a script that will send in real-time sensor' measurements into the Cape Fox simulator. 
@@ -347,7 +347,7 @@ When we run this scrip:
 user@linux $ ./sensorSimulatedDataInsert.py
 ```
 
-We should notice the change in the messages sent over the simulated serial interface. The UARTGateway.py script should now print messages with the sensors' measurements equal to the ones inserted into the simulator by the sensorSimulatedDataInsert.py script.
+We should notice the change in the messages sent over the simulated serial interface. The UARTGatewayTelosb.py script should now print messages with the sensors' measurements equal to the ones inserted into the simulator by the sensorSimulatedDataInsert.py script.
 
 ```
 1393207767.66 3 0 2 12 29
