@@ -284,7 +284,7 @@ uint32_t simulateData(uint16_t node_id, uint8_t io_id, long long int time_val) {
 
 where SIN_AMPLITUDE is set to 10000.
 
-### RealTime Simulation with Remotely Simulated Sensor Measurements
+### Real-Time Simulation with Remotely Simulated Sensor Measurements
 
 We can also set the sensors' measurements by ourselves. With realTimeSim.py script running in one window to create an instance of the Cape Fox simulation:
 
@@ -367,7 +367,7 @@ Message <TelosbMsg>
   [light=0x1d]
 ```
 
-### RealTime Simulation with Remotely Inserted Sensor Traces
+### Real-Time Simulation with Remotely Inserted Sensor Traces
 
 In the next example, instead of remotely generating fake sensor measurements, we will load a trace of collected sensor measurements. Such sensor measurement data can be downloaded from the Internet or collected by deploying a real sensor network with Fennec Fox. Here, we will use sensor measurements from file [temp_motion_log.txt](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/cape/sim/temp_motion_log.txt), which look as follows:
 
