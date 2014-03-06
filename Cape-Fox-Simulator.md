@@ -370,6 +370,28 @@ Message <TelosbMsg>
 ### RealTime Simulation with Remotely Inserted Sensor Traces
 
 
+```
+configuration sense { 
+			z1Sens(1, 1024)
+			ctp(1)
+			csmaca(1, 0, 10, 10, 1, 1, 1)
+			# always ON, delay_after_receive, backoff, min_backoff
+			# ack, cca, crc
+			cape()
+}
+
+state test { sense }
+
+start test
+```
+
+![Cape Fox Starting Scripts](images/cape_shell_1.png)
+
+![Cape Fox Connecting to Serial Forwarder](images/cape_shell_2.png)
+
+![Cape Fox Sensing Sensors Measurements](images/cape_shell_3.png)
+
+
 The following figure summarized the Cape Fox architecture:
 
 ![Cape Fox Simulator](images/cape_architecture.png)
