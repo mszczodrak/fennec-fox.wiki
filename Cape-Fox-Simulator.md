@@ -369,6 +369,33 @@ Message <TelosbMsg>
 
 ### RealTime Simulation with Remotely Inserted Sensor Traces
 
+In the next example, instead of remotely generating fake sensor measurements, we will load a trace of collected sensor measurements. Such sensor measurement data can be downloaded from the Internet or collected by deploying a real sensor network with Fennec Fox. Here, we will use sensor measurements from file [temp_motion_log.txt](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/cape/sim/temp_motion_log.txt), which look as follows:
+
+```
+# Time(sec) Mote_ID Temperature Motion CO2
+1 0 373 2560 909
+1 4 370 2617 923
+1 5 363 2698 966
+2 0 372 2631 910
+2 1 283 2564 908
+2 2 263 2621 898
+2 3 381 2203 992
+2 4 370 2658 920
+2 5 363 2699 894
+3 0 372 2705 911
+3 1 282 2565 907
+3 2 263 2621 895
+3 3 381 2296 992
+3 4 370 2654 921
+3 5 363 2563 894
+4 0 372 2385 909
+4 1 282 2564 907
+4 2 263 2527 894
+```
+
+Since in the previous examples we were using the _telosbSense_ application to connect to sensors, in the following example we will use the application that collects sensors measurements from Zolertia Z1. We use the _z1Sense_ application, which source code is located in [src/Application/tests/Z1Sensors](https://github.com/mszczodrak/fennec-fox/tree/master/src/Application/tests/Z1Sensors). This application connects to 9 different sensor inputs, out of which the first 3 connect to temperature, sensor connected through ADC0 and sensor connected through ADC7. From the [temp_motion_log.txt](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/cape/sim/temp_motion_log.txt) file we will load sensor traces into the first 3 sensors, inserting measurements for temperature together with motion and CO2 sensors that we simulate and pretend to be attach to ports ADC0 and ADC7. 
+
+So we start with compiling the following Swift Fox program, using **sfc**, followed by **fennec** commands.
 
 ```
 configuration sense { 
@@ -384,6 +411,14 @@ state test { sense }
 
 start test
 ```
+
+Next, we go to [src/support/cape/sim](https://github.com/mszczodrak/fennec-fox/tree/master/src/support/cape/sim) and open 3 shells. In each shell, we set the following Python scripts for the Cape Fox simulation:
+
+1. realTimeSim.py   (to run Cape Fox simulation)
+2. ./UARTGatewayZ1.py 127.0.0.1 9002  (to connect to Cape Fox serial port on each simulated mote)
+3. ./sensorTraceDataInsert.py 127.0.0.1 temp_motion_log.txt (to connect to Cape Fox to send sensor measurements from the trace file)
+
+At this moment, the 3 shells should look similarly to the figure below:
 
 ![Cape Fox Starting Scripts](images/cape_shell_1.png)
 
