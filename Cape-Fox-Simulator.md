@@ -414,15 +414,19 @@ start test
 
 Next, we go to [src/support/cape/sim](https://github.com/mszczodrak/fennec-fox/tree/master/src/support/cape/sim) and open 3 shells. In each shell, we set the following Python scripts for the Cape Fox simulation:
 
-1. ```realTimeSim.py```   (to run Cape Fox simulation)
+1. ```./realTimeSim.py```   (to run Cape Fox simulation)
 2. ```./UARTGatewayZ1.py 127.0.0.1 9002```  (to connect to Cape Fox serial port on each simulated mote)
-3. ./sensorTraceDataInsert.py 127.0.0.1 temp_motion_log.txt (to connect to Cape Fox to send sensor measurements from the trace file)
+3. ```./sensorTraceDataInsert.py 127.0.0.1 temp_motion_log.txt``` (to connect to Cape Fox to send sensor measurements from the trace file)
 
 At this moment, the 3 shells should look similarly to the figure below:
 
 ![Cape Fox Starting Scripts](images/cape_shell_1.png)
 
+After starting the Cape Fox and connecting to the simulated serial ports, the output should look as follows:
+ 
 ![Cape Fox Connecting to Serial Forwarder](images/cape_shell_2.png)
+
+Finally, after starting the script that sends sensor measurements, the shells will looks as follows:
 
 ![Cape Fox Sensing Sensors Measurements](images/cape_shell_3.png)
 
