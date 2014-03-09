@@ -122,7 +122,7 @@ Consider the following hints:
 * LEDs can be controlled by **LedsC** module, which provides interface Leds. 
 * LEDs can be set to display 5 by calling: ```call Leds.set(5);```
 * LEDs can be turned off by calling ```call Leds.set(0);```
-* To set timer that will measure time between button clicks and since the LEDs output was modified, use generic module TimerMilliC().
+* To set timer that will measure time between button clicks and since the LEDs output was modified, use generic module **TimerMilliC()**.
 * **TimerMilliC()** provides interface **Timer< TMilli >**;
 * To access button, wire to **UserButtonC**, which provides interfaces **Get** and **Notify**.
 * By calling ```call Notify.enable();``` the application will receive ```event void Notify.notify( button_state_t state )``` event whenever the user button is pressed.
