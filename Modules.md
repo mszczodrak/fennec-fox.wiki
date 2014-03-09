@@ -146,12 +146,12 @@ state test {disseminate}
 start test
 ```
 
-and save it as _buttonDisseminate.sfp_ file. Then, in the same directory, create _buttonDisseminate.sfl_ file with the following line:
+and save it as **buttonDisseminate.sfp** file. Then, in the same directory, create **buttonDisseminate.sfl** file with the following line:
 
 ```
 #use application buttonLed < ABSOLUTE PATH >/ButtonToLed ()
 ```
 
-where < ABSOLUTE_PATH > is your system's absolute path to the directory where you store the _buttonDisseminate.sfp_ and _buttonDisseminate.sfl_ files. For example, if you store your module in _/tmp/ButtonToLed_ then the path should be _/tmp_ .
+where < ABSOLUTE_PATH > is your system's absolute path to the directory where you store the **buttonDisseminate.sfp** and **buttonDisseminate.sfl** files. For example, if you store your module in _/tmp/ButtonToLed_ then the path should be _/tmp_ .
 
 Good Luck!
