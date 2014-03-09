@@ -103,8 +103,15 @@ call TelosbSensorsParams.get_sampling_rate()
 
 In the following example we ask to implement a new Fennec Fox application module. Consider the following problem:
 
-_Many motes have buttons on their boards. For example, TelosB and Zolertia Z1 have buttons to reset the mote and to let a user to enter input by pressing the second button. The user buttons are usually marked as USR. We would like to implement a Fennec Fox application that will receive input from a user, which is the number of times the USR button is pressed and display that number on its LEDs as well as on all the LEDs of all the motes in the network._ 
+_Many motes have buttons on their boards. For example, TelosB and Zolertia Z1 have buttons to reset the mote and to let a user to enter input by pressing the second button. The user buttons are usually marked as USR. We would like to implement a Fennec Fox application that will receive input N from a user, which is the number of times the USR button is pressed and display that number (N) on its LEDs as well as on all the LEDs of all the motes in the network._ 
 
 The figure below shows an example of the problem:
 ![ButtonToLed](images/buttonToLed.png)
-In the figure, a user takes one of the motes and presses the USR button for 5 times. Assuming that the motes have LEDs with colors red, yellow, and blue set to LED 0, LED 1, and LED 2, respectively, then all the motes in the network will light up the LED 0 and LED 2 (red and blue) since 2^0 + 2^2 = 5.
+In the figure, a user takes one of the motes and presses the USR button for 5 times; N = 5. Assuming that the motes have LEDs with colors red, yellow, and blue set to LED 0, LED 1, and LED 2, respectively, then all the motes in the network will light up the LED 0 and LED 2 (red and blue) since 2^0 + 2^2 = 5.
+
+Keep in mind the following requirements:
+1. The Fennec Fox application module should be called **ButtonToLed**. It should be defined for Swift Fox language as **buttonLed**.
+2. User should be required to keep pressing button at least once every 1000ms. If a user stops pressing button (more than 1000ms passed since she/he pressed for the last time), the application should send a message to all the motes in the network with the number of times the user pressed the button (send N to all other motes).
+3. When transmission is successful, the mote should set LEDs to N.
+4. Every mote that receives the message with the N value, should set its LEDs to N.
+5. The LEDs should be turned off after 5000ms since they were set to N.
