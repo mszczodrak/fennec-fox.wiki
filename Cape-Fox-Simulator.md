@@ -456,4 +456,6 @@ So, when
 
 |t[MAX-1] - simulation_time| < IO_TIME_STEP_ERROR * |t[MAX] - t[MAX-1]|
 
-then 
+then the returned values is X[MAX], otherwise the simulator assumed that there are no more data entries, and it wraps around the input/output channels to return the past measurements. The index of the value array is found by computing:
+
+((t[MAX] - t[0]) % simulation_time) * MAX_IO_TRACE / (t[MAX] - t[0])
