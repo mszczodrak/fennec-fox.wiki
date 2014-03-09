@@ -435,4 +435,25 @@ The following figure summarized the Cape Fox architecture:
 
 ![Cape Fox Simulator](images/cape_architecture.png)
 
+As mentioned before, when sensor data is not inserted during the simulation, at run-time Cape Fox generates the sensors' measurements by computing the _simulatedData_ function, implemented as follows:
+
+```
+uint32_t simulateData(uint16_t node_id, uint8_t io_id, long long int time_val) {
+	return (io_id + 1) * SIN_AMPLITUDE * sin(time_val * (node_id + 1));
+}
+```
+
+where **SIN_AMPLITUDE** is set to 10000, and **node_id** is the address of the mote, and **io_id** is the sensor's channel number. The **time_val** is the current simulation time.
+
+When the sensors measurements are remotely provided, then the Cape Fox simulator stores them in run-time memory. For each simulated mote, Cape Fox creates MAX_SENSOR_INPUTS different channels, simulating sensing of MAX_SENSOR_INPUTS different sensors. By default, MAX_SENSOR_INPUTS is set to 10. Cape Fox also creates MAX_ACTUATOR_OUTPUTS, simulating motes' actuation signals. By default, MAX_ACTUATOR_OUTPUTS is set to 10. The figure below shows the input and output channels for each simulated mote.
+
 ![Internal Cape Data Storage](images/internal_cape.png)
+
+Each simulated input or output channel consists of two arrays: data and timestamp array. The data array stores the input or output value. The timestamp array stores the time when the sensor measurement was inserted or when the actuator signal was generated. At run-time, both arrays can grow dynamically up to the length of MAX_IO_TRACE, which by default is set to 4096.
+
+During simulation, Cape Fox returns the last sensor/actuator value, when the inserted sensor/actuator value is recent. In particular, when the last time when the data was inserted is not older from the current simulation time then the difference between the time stamps of last two I/O entries multiplied by IO_TIME_STEP_ERROR, then the simulator returns the last value. By default, IO_TIME_STEP_ERROR is set to 2.6.
+So, when
+
+|t[MAX-1] - simulation_time| < IO_TIME_STEP_ERROR * |t[MAX] - t[MAX-1]|
+
+then 
