@@ -112,7 +112,7 @@ In the figure, a user takes one of the motes and presses the USR button for 5 ti
 Keep in mind the following requirements:
 
 1. The Fennec Fox application module should be called **ButtonToLed**. It should be defined for Swift Fox language as **buttonLed**.
-2. User should be required to keep pressing button at least once every 1000ms. If a user stops pressing button (more than 1000ms passed since she/he pressed for the last time), the application should send a message to all the motes in the network with the number of times the user pressed the button (send N to all other motes).
+2. User should be required to keep pressing button at least once every 1000ms. If a user stops pressing button (more than 1000ms passed since she/he clicked for the last time), the application should send a message to all the motes in the network with the number of times the user pressed the button (send N to all other motes).
 3. When transmission is successful, the mote should set LEDs to N.
 4. Every mote that receives the message with the N value, should set its LEDs to N.
 5. The LEDs should be turned off after 5000ms since they were set to N.
