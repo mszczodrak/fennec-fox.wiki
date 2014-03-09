@@ -128,3 +128,30 @@ Consider the following hints:
 * By calling ```call Notify.enable();``` the application will receive ```event void Notify.notify( button_state_t state )``` event whenever the user button is pressed.
 * **button_state_t** is defined in **UserButton.h**.
 * **Leds**, **Timer**, **Get**, and **Notify** are TinyOS interfaces and their are defined in the TinyOS source code.
+
+Finally, please use the following Swift Fox program to compile your new module with the rest of the system:
+
+```
+configuration disseminate { buttonLed()
+                        trickle(1, 1024, 1, 6)
+                        csmaca(0, 0, 10, 10, 1, 1, 1)
+                        # always ON, delay_after_receive, backoff, min_backoff
+                        # ack, cca, crc
+                        cc2420(26, 31, 1, 1)
+                        # channel, power, ack, crc
+                        }
+
+state test {disseminate}
+
+start test
+```
+
+and save it as _buttonDisseminate.sfp_ file. Then, in the same directory, create _buttonDisseminate.sfl_ file with the following line:
+
+```
+#use application buttonLed < ABSOLUTE PATH >/ButtonToLed ()
+```
+
+where ABSOLUTE_PATH is your system absolute path to the directory where you store the _buttonDisseminate.sfp_ and _buttonDisseminate.sfl_ files.
+
+Good Luck!
