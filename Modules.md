@@ -101,9 +101,9 @@ call TelosbSensorsParams.get_sampling_rate()
 
 ## Module Implementation Problem
 
-In the following we will ask to implement a new Fennec Fox application module. Consider the following problem:
+In the following example we ask to implement a new Fennec Fox application module. Consider the following problem:
 
-Many motes have a button on a board. For example, TelosB and Zolertia Z1 have buttons to reset the mote and to let a user to enter input by pressing a button. 
+_Many motes have a button on their boards. For example, TelosB and Zolertia Z1 have buttons to reset the mote and to let a user to enter input by pressing the second button. The user buttons are usually marked as USR. We would like to implement a Fennec Fox application that will receive input from a user, which is the number of times the USR button is pressed and display that number on its LEDs as well as on all the LEDs of all the motes in the network. _
 
 
 ![ButtonToLed](images/buttonToLed.png)
