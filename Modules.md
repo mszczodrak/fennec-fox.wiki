@@ -116,3 +116,15 @@ Keep in mind the following requirements:
 3. When transmission is successful, the mote should set LEDs to N.
 4. Every mote that receives the message with the N value, should set its LEDs to N.
 5. The LEDs should be turned off after 5000ms since they were set to N.
+
+Consider the following hints:
+
+* LEDs can be controlled by **LedsC** module, which provides interface Leds. 
+* LEDs can be set to display 5 by calling: ```call Leds.set(5);```
+* LEDs can be turned off by calling ```call Leds.set(0);```
+* To set timer that will measure time between button clicks and since the LEDs output was modified, use generic module TimerMilliC().
+* **TimerMilliC()** provides interface **Timer< TMilli >**;
+* To access button, wire to **UserButtonC**, which provides interfaces **Get** and **Notify**.
+* By calling ```call Notify.enable();``` the application will receive ```event void Notify.notify( button_state_t state )``` event whenever the user button is pressed.
+* **button_state_t** is defined in **UserButton.h**.
+* **Leds**, **Timer**, **Get**, and **Notify** are TinyOS interfaces and their are defined in the TinyOS source code.
