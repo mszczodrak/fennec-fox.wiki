@@ -158,4 +158,6 @@ where < ABSOLUTE_PATH > is your system's absolute path to the directory where yo
 use application buttonLed /tmp/ButtonToLed ()
 ```
 
+So far this module does not take any parameters. Consider passing some parameters to the **ButtonToLed** module from the Swift Fox program and define this parameter meaning. 
+
 Good Luck!
