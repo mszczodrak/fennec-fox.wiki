@@ -128,6 +128,7 @@ Consider the following hints:
 * By calling ```call Notify.enable();``` the application will receive ```event void Notify.notify( button_state_t state )``` event whenever the user button is pressed.
 * **button_state_t** is defined in **UserButton.h**.
 * **Leds**, **Timer**, **Get**, and **Notify** are TinyOS interfaces and their are defined in the TinyOS source code.
+* Network data dissemination can be done with [Trickle protocol](http://dl.acm.org/citation.cfm?id=1251177).
 
 Finally, please use the following Swift Fox program to compile your new module with the rest of the system:
 
