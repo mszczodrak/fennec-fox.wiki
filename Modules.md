@@ -152,6 +152,6 @@ and save it as _buttonDisseminate.sfp_ file. Then, in the same directory, create
 #use application buttonLed < ABSOLUTE PATH >/ButtonToLed ()
 ```
 
-where ABSOLUTE_PATH is your system absolute path to the directory where you store the _buttonDisseminate.sfp_ and _buttonDisseminate.sfl_ files.
+where < ABSOLUTE_PATH > is your system's absolute path to the directory where you store the _buttonDisseminate.sfp_ and _buttonDisseminate.sfl_ files. For example, if you store your module in _/tmp/ButtonToLed_ then the path should be _/tmp_ .
 
 Good Luck!
