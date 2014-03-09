@@ -153,6 +153,9 @@ and save it as **buttonDisseminate.sfp** file. Then, in the same directory, crea
 use application buttonLed < ABSOLUTE PATH >/ButtonToLed ()
 ```
 
-where < ABSOLUTE_PATH > is your system's absolute path to the directory where you store the **buttonDisseminate.sfp** and **buttonDisseminate.sfl** files. For example, if you store your module in _/tmp/ButtonToLed_ then the path should be _/tmp_ .
+where < ABSOLUTE_PATH > is your system's absolute path to the directory where you store the **buttonDisseminate.sfp** and **buttonDisseminate.sfl** files. For example, if you store your module in _/tmp/ButtonToLed_ then the path should be _/tmp_ and the whole definition line would be:
+```
+use application buttonLed /tmp/ButtonToLed ()
+```
 
 Good Luck!
