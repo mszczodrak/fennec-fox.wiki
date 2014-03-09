@@ -110,6 +110,7 @@ The figure below shows an example of the problem:
 In the figure, a user takes one of the motes and presses the USR button for 5 times; N = 5. Assuming that the motes have LEDs with colors red, yellow, and blue set to LED 0, LED 1, and LED 2, respectively, then all the motes in the network will light up the LED 0 and LED 2 (red and blue) since 2^0 + 2^2 = 5.
 
 Keep in mind the following requirements:
+
 1. The Fennec Fox application module should be called **ButtonToLed**. It should be defined for Swift Fox language as **buttonLed**.
 2. User should be required to keep pressing button at least once every 1000ms. If a user stops pressing button (more than 1000ms passed since she/he pressed for the last time), the application should send a message to all the motes in the network with the number of times the user pressed the button (send N to all other motes).
 3. When transmission is successful, the mote should set LEDs to N.
