@@ -434,3 +434,5 @@ Finally, after starting the script that sends sensor measurements, the shells wi
 The following figure summarized the Cape Fox architecture:
 
 ![Cape Fox Simulator](images/cape_architecture.png)
+
+![Internal Cape Data Storage](images/internal_cape.png)
