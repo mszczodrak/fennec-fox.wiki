@@ -98,3 +98,12 @@ or
 ```
 call TelosbSensorsParams.get_sampling_rate()
 ```
+
+## Module Implementation Problem
+
+In the following we will ask to implement a new Fennec Fox application module. Consider the following problem:
+
+Many motes have a button on a board. For example, TelosB and Zolertia Z1 have buttons to reset the mote and to let a user to enter input by pressing a button. 
+
+
+![ButtonToLed](images/buttonToLed.png)
