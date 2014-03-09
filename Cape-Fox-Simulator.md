@@ -435,6 +435,8 @@ The following figure summarized the Cape Fox architecture:
 
 ![Cape Fox Simulator](images/cape_architecture.png)
 
+### Cape Fox Simulation Input and Output Channels
+
 As mentioned before, when sensor data is not inserted during the simulation, at run-time Cape Fox generates the sensors' measurements by computing the _simulatedData_ function, implemented as follows:
 
 ```
