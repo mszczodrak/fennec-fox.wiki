@@ -36,7 +36,7 @@
 * uses interface [PacketField < uint8_t > ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) as SubPacketTransmitPower;
 * uses interface [PacketField < uint8_t > ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) as SubPacketRSSI;
 
-### Radio Layer Modules
+### Active Message Layer Modules
 
 * provides interface [SplitControl](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/SplitControl.nc);
 * provides interface [AMSend [ process_t process_id ] ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMSend.nc);
