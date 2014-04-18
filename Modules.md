@@ -2,7 +2,7 @@ Fennec Fox protocol stack consists of four layers: application, network, MAC and
 
 Fennec Fox has Standard Library, a set of Fennec Fox modules that are already implemented and ready to be used in a Swift Fox program. The Swift Fox compiles uses library .sfl files to find the location of the Fennec Fox modules' source code. The Fennec Fox Standard Library file is located in [src/support/sfc/fennec.sfl](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/sfc/fennec.sfl) file. Let's look at one example of a Fennec Fox application module: Blink.
 
-The Blink application source code is in [src/Application/tests/Blink](https://github.com/mszczodrak/fennec-fox/tree/master/src/Application/tests/Blink). The [fennec.sfl](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/sfc/fennec.sfl) has the following definition of this application module:
+The Blink application source code is in [src/apps/tests/Blink](https://github.com/mszczodrak/fennec-fox/tree/master/src/apps/tests/Blink). The [fennec.sfl](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/sfc/fennec.sfl) has the following definition of this application module:
 
 ```
 
@@ -11,7 +11,7 @@ use application blink $(FENNEC_FOX_LIB)/Application/tests/Blink (
 		uint16_t delay=1024 )
 ```
 
-This code from the Fennec Fox standard library says that there is a Fennec Fox module in src/Application/tests/Blink. This module is an application (_use application_) and once it is used in a Swift Fox program, it is called _blink_. The Blink module takes two parameters of type uint8_t and uint16_t, and by default these parameters have values of 1 and 1024.
+This code from the Fennec Fox standard library says that there is a Fennec Fox module in src/apps/tests/Blink. This module is an application (_use application_) and once it is used in a Swift Fox program, it is called _blink_. The Blink module takes two parameters of type uint8_t and uint16_t, and by default these parameters have values of 1 and 1024.
 
 During Swift Fox program compilation, the compiler will link to the nesC configuration file called _BlinkC.nc_. 
 
@@ -28,16 +28,16 @@ When implementing a new Fennec Fox module, one must keep in mind the following s
 ### Quick Prototyping
 
 The simplest way of creating a new module is by copying an existing module and modify it for your needs. Fennec Fox has scripts that help to create a new module template based on a simple module implementation.
-For example, in src/Application, we can find [create.sh](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/create.sh) bash script that makes a copy of the _nullApp_ application module. Using this script we can quickly add a new module to the Fennec Fox standard library. For example, let's assume we create a new application called _foo_, then we do the following:
+For example, in src/apps, we can find [create.sh](https://github.com/mszczodrak/fennec-fox/blob/master/src/apps/create.sh) bash script that makes a copy of the _nullApp_ application module. Using this script we can quickly add a new module to the Fennec Fox standard library. For example, let's assume we create a new application called _foo_, then we do the following:
 
 ```
-user@linux $ cd src/Application
+user@linux $ cd src/apps
 user@linux $ ./create.sh foo
 Looks like SUCCESS
 
 Don't forget to add the following line to $(FENNEC_FOX_LIB)/src/support/sfc/fennec.sfl
 
-use  <layer> <give_it_a_name> $(FENNEC_FOX_LIB)/src/Application/foo()
+use  <layer> <give_it_a_name> $(FENNEC_FOX_LIB)/src/apps/foo()
 
 user@linux $
 ```
@@ -45,7 +45,7 @@ user@linux $
 Now, if we add this line:
 
 ```
-use application myFoo $(FENNEC_FOX_LIB)/src/Application/foo()
+use application myFoo $(FENNEC_FOX_LIB)/src/apps/foo()
 ```
 
 to $(FENNEC_FOX_LIB)/src/support/sfc/fennec.sfl, we can use the myFoo module in a Swift Fox program. For example, the following Swift Fox program should successfully compile: 
@@ -54,18 +54,17 @@ to $(FENNEC_FOX_LIB)/src/support/sfc/fennec.sfl, we can use the myFoo module in 
 
 configuration hello { myFoo()     # Application layer module
         nullNet()       # Network layer module
-        nullMac()       # MAC layer module
-        nullRadio()     # Radio layer module
+        nullAM()        # MAC & Radio layer module
         }
 start hello
 ```
 
 ### Module Parameters
 
-Each Fennec Fox module can receive multiple parameters that are passed from the Swift Fox program level. One example of parameters passed to a module is the [TelosbSensors](https://github.com/mszczodrak/fennec-fox/tree/master/src/Application/tests/TelosbSensors) application. This application expects to receive two parameters: the address of the mote to which the sensor measurements should be send to and the millisecond delay between consecutive rounds of sensors' sampling. When the parameters are not specified, Swift Fox will assign the default values for these parameters according to the module's definition in the Swift Fox library file. For example, the TelosbSensors application module definition is specified in the Fennec Fox standard library, in [src/support/sfc/fennec.sfl](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/sfc/fennec.sfl) file: 
+Each Fennec Fox module can receive multiple parameters that are passed from the Swift Fox program level. One example of parameters passed to a module is the [TelosbSensors](https://github.com/mszczodrak/fennec-fox/tree/master/src/apps/tests/TelosbSensors) application. This application expects to receive two parameters: the address of the mote to which the sensor measurements should be send to and the millisecond delay between consecutive rounds of sensors' sampling. When the parameters are not specified, Swift Fox will assign the default values for these parameters according to the module's definition in the Swift Fox library file. For example, the TelosbSensors application module definition is specified in the Fennec Fox standard library, in [src/support/sfc/fennec.sfl](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/sfc/fennec.sfl) file: 
 
 ```
-use application telosSens $(FENNEC_FOX_LIB)/Application/tests/TelosbSensors (
+use application telosSens $(FENNEC_FOX_LIB)/apps/tests/TelosbSensors (
 		uint16_t dest = 0,
 		uint16_t sampling_rate = 1024)
 ```
@@ -87,7 +86,7 @@ and
 < set >_< variable_name >
 ```
 
-Therefore, in the [TelosbSensorsP.nc](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/TelosbSensors/TelosbSensorsP.nc) module implementation file we see calls to the Parameter interface such as;
+Therefore, in the [TelosbSensorsP.nc](https://github.com/mszczodrak/fennec-fox/blob/master/src/apps/tests/TelosbSensors/TelosbSensorsP.nc) module implementation file we see calls to the Parameter interface such as;
 
 ```
 call TelosbSensorsParams.get_dest()
@@ -133,14 +132,10 @@ Consider the following hints:
 Finally, please use the following Swift Fox program to compile your new module with the rest of the system:
 
 ```
-configuration disseminate { buttonLed()
-                        trickle(1, 1024, 1, 6)
-                        csmaca(0, 0, 10, 10, 1, 1, 1)
-                        # always ON, delay_after_receive, backoff, min_backoff
-                        # ack, cca, crc
-                        cc2420(26, 31, 1, 1)
-                        # channel, power, ack, crc
-                        }
+process disseminate { buttonLed()
+        trickle(1, 1024, 1, 6)
+        cc2420(r26, 31, 0, 20, 1)
+}
 
 state test {disseminate}
 
