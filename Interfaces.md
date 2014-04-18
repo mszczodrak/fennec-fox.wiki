@@ -51,7 +51,6 @@
 * provides interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) < uint8_t > as PacketLinkQuality;
 * provides interface [LowPowerListening](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/LowPowerListening.nc);
 * provides interface [RadioChannel](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioChannel.nc) as RadioChannel;
-
 * provides interface [PacketTimeStamp < TRadio, uint32_t > ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketTimeStamp.nc) as PacketTimeStampRadio;
 * provides interface [PacketTimeStamp < TMilli, uint32_t > ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketTimeStamp.nc) as PacketTimeStampMilli;
 * provides interface [PacketTimeStamp < T32khz, uint32_t > ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketTimeStamp.nc) as PacketTimeStamp32khz;
