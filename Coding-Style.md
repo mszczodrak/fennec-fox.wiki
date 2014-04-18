@@ -11,14 +11,14 @@ Then we add the following indentation exception:
 That means, for nesC configurations the following style is used:
 
 ```
-configuration <configuration_name>C {
+generic configuration <configuration_name>C(process_t process_id) {
 provides interface <interface_name>;
 
 ...
 }
 
 implementation {
-components <configuration_name>P;
+components new <configuration_name>P(process_id);
 <interface_name> = <configuration_name>P;
 
 ...
@@ -29,7 +29,7 @@ components <configuration_name>P;
 and for nesC modules, the following style is used:
 
 ```
-module <module_name>C {
+generic module <module_name>C(process_t process_id) {
 provides interface <interface_name>;
 
 ...
