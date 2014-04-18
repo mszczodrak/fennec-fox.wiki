@@ -39,10 +39,12 @@
 ### Radio Layer Modules
 
 * provides interface [SplitControl](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/SplitControl.nc);
+* provides interface [AMSend [ process_t process_id ] ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMSend.nc);
+* provides interface [Receive [ process_t process_id ] ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc);
+* provides interface [Receive as Snoop [ process_t process_id ] ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc);
+* provides interface [AMPacket](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMPacket.nc);
 * provides interface [Packet](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Packet.nc);
 
-* provides interface [AMSend [ process_t process_id ] ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioBuffer.nc);
-* provides interface [RadioSend](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioSend.nc);
 * provides interface [RadioReceive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioReceive.nc);
 * provides interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) < uint8_t > as PacketTransmitPower;
 * provides interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) < uint8_t > as PacketRSSI;
@@ -52,3 +54,4 @@
 * provides interface [LinkPacketMetadata](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/LinkPacketMetadata.nc) as RadioLinkPacketMetadata;
 * provides interface [RadioCCA](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioCCA.nc);
 * uses interface [< radio_module_name >](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters)Params;
+* uses interface [StdControl as AMQueueControl](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters)StdControl;
