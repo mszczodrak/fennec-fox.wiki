@@ -52,7 +52,7 @@ to $(FENNEC_FOX_LIB)/src/support/sfc/fennec.sfl, we can use the myFoo module in 
 
 ```
 
-configuration hello { myFoo()     # Application layer module
+process hello { myFoo()     # Application layer module
         nullNet()       # Network layer module
         nullAM()        # MAC & Radio layer module
         }
