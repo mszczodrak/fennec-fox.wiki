@@ -38,10 +38,9 @@ TelosB is one of the most popular Wireless Sensor Network platforms. This platfo
 
 ```
 
-configuration sensor { telosSens(1, 1024) 
-			nullNet()
-			nullMac()
-			nullRadio()
+process sensor { telosSens(1, 1024) 
+	nullNet()
+	nullAM()
 }
 
 state test { sensor }
@@ -69,10 +68,10 @@ user@linux $ fennec telosb install,1
 
 where the number after **install** sets the currently programmed mote address. In this example, the mote is set with the ID = 1, and in the code, all references to TOS_NODE_ID variable will return 1.
 
-After this step, we should be able to print the sensors' measurements packet on the Linux shell. Assuming that the TelosB mote is attached to USB at /dev/ttyUSB0, we can either use the [TelosbSensors application python script](https://github.com/mszczodrak/fennec-fox/blob/master/src/Application/tests/TelosbSensors/TelosbSerial.py) to read messages from the serial interface and parse them: 
+After this step, we should be able to print the sensors' measurements packet on the Linux shell. Assuming that the TelosB mote is attached to USB at /dev/ttyUSB0, we can either use the [TelosbSensors application python script](https://github.com/mszczodrak/fennec-fox/blob/master/src/apps/tests/TelosbSensors/TelosbSerial.py) to read messages from the serial interface and parse them: 
 
 ```
-user@linux $ cd src/Application/tests/TelosbSensors
+user@linux $ cd src/apps/tests/TelosbSensors
 user@linux $ ./TelosbSerial.py serial@/dev/ttyUSB0:115200
 ```
 
@@ -136,17 +135,18 @@ Now, we can write a Swift Fox program with _telosSens_ application, collecting s
 # and below are global variables that can be passed to the
 # Fennec Fox modules
 
+uint8_t radio_tx_power = 31     # in    [31, 27, 23, 19, 15, 11, 7, 3]
+                                # for   [0, -1, -3, -5, -7, -10, -15, -25] dBm
+uint8_t radio_channel = 26      # in    [11-26]
+
 uint16_t dest_node = 75
 uint16_t freq = 3000
 
-configuration sense { telosSens(dest_node, freq)
-                        ctp(dest_node)
-                        csmaca(dest_node, 0, 10, 10, 1, 1, 1)
-                        # always ON, delay_after_receive, backoff, min_backoff
-                        # ack, cca, crc
-                        cc2420(26, 31, 1, 1)
-                        # channel, power, ack, crc
-                        }
+process sense { telosSens(dest_node, freq)
+       ctp(dest_node)
+       cc2420(radio_channel, radio_tx_power, 200, 20, 1)
+       # channel, power, sleepInterval, sleepDelay, autoAck
+}
 
 state test { sense }
 
@@ -160,27 +160,24 @@ In the presented examples we have seen two different Swift Fox programs. In thos
 1. Network level programming - using Swift Fox program define the processes that are executing on the network
 2. Mote level programming - using [nesC](http://dl.acm.org/citation.cfm?id=781133) program new application, network, MAC and radio modules that are running on every mote of the network and which are used in Swift Fox  programs to build network processes
 
-We have seen one example of an application module: _telosSens_. The nesC implementation of this application module can be found [here](https://github.com/mszczodrak/fennec-fox/tree/master/src/Application/tests/TelosbSensors). We have seen two examples of network modules: [nullNet](https://github.com/mszczodrak/fennec-fox/tree/master/src/Network/nullNet) and [ctp](https://github.com/mszczodrak/fennec-fox/tree/master/src/Network/ctp). Similarly, we can browse [Fennec Fox source code](https://github.com/mszczodrak/fennec-fox/tree/master/src) to find other application, network, MAC, and radio modules that are part of the Fennec Fox standard library. 
+We have seen one example of an application module: _telosSens_. The nesC implementation of this application module can be found [here](https://github.com/mszczodrak/fennec-fox/tree/master/src/apps/tests/TelosbSensors). We have seen two examples of network modules: [nullNet](https://github.com/mszczodrak/fennec-fox/tree/master/src/net/nullNet) and [ctp](https://github.com/mszczodrak/fennec-fox/tree/master/src/net/ctp). Similarly, we can browse [Fennec Fox source code](https://github.com/mszczodrak/fennec-fox/tree/master/src) to find other application, network, MAC, and radio modules that are part of the Fennec Fox standard library. 
 
 [More information about modules and how to program them can be found here.](https://github.com/mszczodrak/fennec-fox/wiki/Modules)
 
 **Data Dissemination**
 
-In another example we look how to disseminate data from one mote in the network to the rest of the motes in the network. We will use the following Fennec Fox modules: at the application layer we run [counter](https://github.com/mszczodrak/fennec-fox/tree/master/src/Application/tests/Counter) application, which periodically sends a message with a number that is increased after each message transmission; at the network layer we run [trickle](https://github.com/mszczodrak/fennec-fox/tree/master/src/Network/trickle), a network protocol that is direct implementation of the [Trickle algorithm](http://dl.acm.org/citation.cfm?id=1251177); and on the MAC and Radio layers we will use the same modules as in the previous example: csmaca and cc2420.
+In another example we look how to disseminate data from one mote in the network to the rest of the motes in the network. We will use the following Fennec Fox modules: at the application layer we run [counter](https://github.com/mszczodrak/fennec-fox/tree/master/src/apps/tests/Counter) application, which periodically sends a message with a number that is increased after each message transmission; at the network layer we run [trickle](https://github.com/mszczodrak/fennec-fox/tree/master/src/net/trickle), a network protocol that is direct implementation of the [Trickle algorithm](http://dl.acm.org/citation.cfm?id=1251177); and on the MAC and Radio layers we will use the same modules as in the previous example: csmaca and cc2420.
 
 The following Swift Fox implements a single process that disseminates messages from one mote (here it is the src_node set to ID 3) to all the motes in the network.
 
 ```
 uint16_t src_node = 3
 
-configuration disseminate { counter(20, 1024, src_node, src_node)
-                        trickle(1, 1024, 1, 6)
-                        csmaca(src_node, 0, 10, 10, 1, 1, 1)
-                        # always ON, delay_after_receive, backoff, min_backoff
-                        # ack, cca, crc
-                        cc2420(26, 31, 1, 1)
-                        # channel, power, ack, crc
-                        }
+process disseminate { counter(20, 1024, src_node, src_node)
+       trickle(1, 1024, 1, 6)
+       cc2420(radio_channel, radio_tx_power, 200, 20, 1)
+       # channel, power, sleepInterval, sleepDelay, autoAck
+}
 
 state test { disseminate }
 
