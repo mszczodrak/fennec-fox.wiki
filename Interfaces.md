@@ -15,12 +15,15 @@
 ### Network Layer Modules
 
 * provides interface [SplitControl](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/SplitControl.nc);
-* provides interface [AMSend](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMSend.nc) as NetworkAMSend;
-* provides interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as NetworkReceive;
-* provides interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as NetworkSnoop;
-* provides interface [AMPacket](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMPacket.nc) as NetworkAMPacket;
-* provides interface [Packet](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Packet.nc) as NetworkPacket;
+* provides interface [AMSend](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMSend.nc) as AMSend;
+* provides interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as Receive;
+* provides interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as Snoop;
+* provides interface [AMPacket](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMPacket.nc) as AMPacket;
+* provides interface [Packet](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Packet.nc) as Packet;
 * provides interface [PacketAcknowledgements](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketAcknowledgements.nc) as NetworkPacketAcknowledgements;
+* provides interface [PacketField < uint8_t > ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) as PacketLinkQuality;
+* provides interface [PacketField < uint8_t > ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) as PacketTransmitPower;
+* provides interface [PacketField < uint8_t > ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) as PacketRSSI;
 * uses interface [< network_module_name >](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters)Params;
 * uses interface [AMSend](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMSend.nc) as MacAMSend;
 * uses interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as MacReceive;
@@ -29,6 +32,9 @@
 * uses interface [Packet](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Packet.nc) as MacPacket;
 * uses interface [PacketAcknowledgements](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketAcknowledgements.nc) as MacPacketAcknowledgements;
 * uses interface [LinkPacketMetadata](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/LinkPacketMetadata.nc) as MacLinkPacketMetadata;
+* uses interface [PacketField < uint8_t > ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) as SubPacketLinkQuality;
+* uses interface [PacketField < uint8_t > ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) as SubPacketTransmitPower;
+* uses interface [PacketField < uint8_t > ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) as SubPacketRSSI;
 
 ### MAC Layer Modules
 
