@@ -44,14 +44,16 @@
 * provides interface [Receive as Snoop [ process_t process_id ] ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc);
 * provides interface [AMPacket](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMPacket.nc);
 * provides interface [Packet](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Packet.nc);
-
-* provides interface [RadioReceive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioReceive.nc);
+* provides interface [PacketAcknowledgements](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketAcknowledgements.nc);
+* provides interface [LinkPacketMetadata](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/LinkPacketMetadata.nc);
 * provides interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) < uint8_t > as PacketTransmitPower;
 * provides interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) < uint8_t > as PacketRSSI;
-* provides interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) < uint32_t > as PacketTimeSync;
 * provides interface [PacketField](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) < uint8_t > as PacketLinkQuality;
-* provides interface [RadioState](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioState.nc);
-* provides interface [LinkPacketMetadata](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/LinkPacketMetadata.nc) as RadioLinkPacketMetadata;
-* provides interface [RadioCCA](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioCCA.nc);
+* provides interface [LowPowerListening](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/LowPowerListening.nc);
+* provides interface [RadioChannel](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/RadioChannel.nc) as RadioChannel;
+
+* provides interface [PacketTimeStamp < TRadio, uint32_t > ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketTimeStamp.nc) as PacketTimeStampRadio;
+* provides interface [PacketTimeStamp < TMilli, uint32_t > ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketTimeStamp.nc) as PacketTimeStampMilli;
+* provides interface [PacketTimeStamp < T32khz, uint32_t > ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketTimeStamp.nc) as PacketTimeStamp32khz;
 * uses interface [< radio_module_name >](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters)Params;
 * uses interface [StdControl as AMQueueControl](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters)StdControl;
