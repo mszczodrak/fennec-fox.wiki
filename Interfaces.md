@@ -1,16 +1,16 @@
 ### Application Layer Modules
 
-* provides interface [SplitControl](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/SplitControl.nc);
+* provides interface [SplitControl](https://github.com/tinyos/tinyos-main/tree/master/tos/interfacesSplitControl.nc);
 * uses interface [< application_module_name >](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters)Params;
-* uses interface [AMSend](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMSend.nc) as SubAMSend;
-* uses interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as SubReceive;
-* uses interface [Receive](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Receive.nc) as SubSnoop;
-* uses interface [AMPacket](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/AMPacket.nc) as SubAMPacket;
-* uses interface [Packet](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/Packet.nc) as SubPacket;
-* uses interface [PacketAcknowledgements](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketAcknowledgements.nc) as SubPacketAcknowledgements;
-* uses interface [PacketField < uint8_t > ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) as SubPacketLinkQuality;
-* uses interface [PacketField < uint8_t > ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) as SubPacketTransmitPower;
-* uses interface [PacketField < uint8_t > ](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/PacketField.nc) as SubPacketRSSI;
+* uses interface [AMSend](https://github.com/tinyos/tinyos-main/tree/master/tos/interfaces/AMSend.nc) as SubAMSend;
+* uses interface [Receive](https://github.com/tinyos/tinyos-main/tree/master/tos/interfaces/Receive.nc) as SubReceive;
+* uses interface [Receive](https://github.com/tinyos/tinyos-main/tree/master/tos/interfaces/Receive.nc) as SubSnoop;
+* uses interface [AMPacket](https://github.com/tinyos/tinyos-main/tree/master/tos/interfaces/AMPacket.nc) as SubAMPacket;
+* uses interface [Packet](https://github.com/tinyos/tinyos-main/tree/master/tos/interfaces/Packet.nc) as SubPacket;
+* uses interface [PacketAcknowledgements](https://github.com/tinyos/tinyos-main/tree/master/tos/interfaces/PacketAcknowledgements.nc) as SubPacketAcknowledgements;
+* uses interface [PacketField < uint8_t > ](https://github.com/tinyos/tinyos-main/tree/master/tos/lib/rfxlink/util/PacketField.nc) as SubPacketLinkQuality;
+* uses interface [PacketField < uint8_t > ](https://github.com/tinyos/tinyos-main/tree/master/tos/lib/rfxlink/util/PacketField.nc) as SubPacketTransmitPower;
+* uses interface [PacketField < uint8_t > ](https://github.com/tinyos/tinyos-main/tree/master/tos/lib/rfxlink/util/PacketField.nc) as SubPacketRSSI;
 
 ### Network Layer Modules
 
