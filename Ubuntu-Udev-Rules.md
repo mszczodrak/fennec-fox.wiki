@@ -1,3 +1,11 @@
+Create 45-motes.rules file in /etc/udev/rules.d/
+
+```
+sudo vi /etc/udev/rules.d/45-motes.rules
+```
+
+and paste the content below. 
+
 ```
 #ftdi ft232
 SUBSYSTEMS=="usb", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", MODE="0666"
@@ -14,3 +22,5 @@ SUBSYSTEMS=="usb", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6015", MODE="0666
 #at91sam SAMBA bootloader
 SUBSYSTEMS=="usb", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="6124", MODE="0666"
 ```
+
+These rules are based on the rules shared by András Bíró.
