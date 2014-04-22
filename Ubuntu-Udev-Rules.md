@@ -23,4 +23,11 @@ SUBSYSTEMS=="usb", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6015", MODE="0666
 SUBSYSTEMS=="usb", ATTRS{idVendor}=="03eb", ATTRS{idProduct}=="6124", MODE="0666"
 ```
 
+and restart udev rules as follows:
+
+```
+sudo restart udev
+```
+
+
 These rules are based on the rules shared by András Bíró.
