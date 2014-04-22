@@ -29,7 +29,4 @@ and restart udev rules as follows:
 sudo restart udev
 ```
 
-Also, add your account to the groups: dialout and plugdev in /etc/group .
-
-
 These rules are based on the rules shared by András Bíró.
