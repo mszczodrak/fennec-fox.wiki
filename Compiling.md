@@ -25,6 +25,7 @@ Default Serial Rate is 57600
 FAQ:
 
 1. I'm getting this error: "Connecting to programmer: .avrdude: butterfly_recv(): programmer is not responding"
+
 - Try to uninstall modem-manager from your OS. Ex. in Ubuntu do `sudo apt-get remove modemmanager`
 
 ### Z1
