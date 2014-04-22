@@ -1,6 +1,6 @@
 ### Application Layer Modules
 
-* provides interface [SplitControl](https://github.com/tinyos/tinyos-main/tree/master/tos/interfacesSplitControl.nc);
+* provides interface [SplitControl](https://github.com/tinyos/tinyos-main/tree/master/tos/interfaces/SplitControl.nc);
 * uses interface [< application_module_name >](https://github.com/mszczodrak/fennec-fox/wiki/Modules#module-parameters)Params;
 * uses interface [AMSend](https://github.com/tinyos/tinyos-main/tree/master/tos/interfaces/AMSend.nc) as SubAMSend;
 * uses interface [Receive](https://github.com/tinyos/tinyos-main/tree/master/tos/interfaces/Receive.nc) as SubReceive;
