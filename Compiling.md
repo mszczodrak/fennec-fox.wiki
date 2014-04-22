@@ -38,6 +38,20 @@ FAQ:
 
 Default Serial Rate is 115200
 
+### Opal
+
+`$ fennec opal`
+
+FAQ:
+
+1. Cannot find /dev/ttyACM0
+
+- Make sure that USB cables are connected to debug board and the opal board
+
+2. Still cannot find /dev/ttyACM0
+
+- Run opal-erase-and-reset
+
 ### CapeFox simulator
 
 `$ fennec micaz cape`
