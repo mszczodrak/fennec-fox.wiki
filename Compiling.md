@@ -44,6 +44,7 @@ FAQ:
 
 1. **Cannot find /dev/ttyACM0** : Make sure that USB cables are connected to debug board and the opal board
 2. **Still cannot find /dev/ttyACM0** : Run opal-erase-and-reset
+3. **I get this error: unable to open ftdi device: inappropriate permissions on device** : Make sure that [the udev rules are setup](Ubuntu-Udev-Rules).
 
 ### CapeFox simulator
 
