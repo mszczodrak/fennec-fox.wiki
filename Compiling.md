@@ -1,3 +1,7 @@
+# Setting permissions
+Sometimes during loading a firmware into a mote's memory, we receive a permission error.
+In those cases, please follow [these rules](Ubuntu-Udev-Rules).
+
 ### IntelMote2
 
 `$ fennec intelmote2`
