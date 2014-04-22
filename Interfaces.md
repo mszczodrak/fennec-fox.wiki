@@ -49,7 +49,7 @@
 * provides interface [PacketField](https://github.com/tinyos/tinyos-main/tree/master/tos/lib/rfxlink/util/PacketField.nc) < uint8_t > as PacketTransmitPower;
 * provides interface [PacketField](https://github.com/tinyos/tinyos-main/tree/master/tos/lib/rfxlink/util/PacketField.nc) < uint8_t > as PacketRSSI;
 * provides interface [PacketField](https://github.com/tinyos/tinyos-main/tree/master/tos/lib/rfxlink/util/PacketField.nc) < uint8_t > as PacketLinkQuality;
-* provides interface [LowPowerListening](https://github.com/mszczodrak/fennec-fox/blob/master/src/interfaces/LowPowerListening.nc);
+* provides interface [LowPowerListening](https://github.com/tinyos/tinyos-main/tree/master/tos/interfaces/LowPowerListening.nc);
 * provides interface [RadioChannel](https://github.com/tinyos/tinyos-main/tree/master/tos/lib/rfxlink/util/RadioChannel.nc) as RadioChannel;
 * provides interface [PacketTimeStamp < TRadio, uint32_t > ](https://github.com/tinyos/tinyos-main/tree/master/tos/interfaces/PacketTimeStamp.nc) as PacketTimeStampRadio;
 * provides interface [PacketTimeStamp < TMilli, uint32_t > ](https://github.com/tinyos/tinyos-main/tree/master/tos/interfaces/PacketTimeStamp.nc) as PacketTimeStampMilli;
