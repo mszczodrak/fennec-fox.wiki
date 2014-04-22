@@ -28,9 +28,7 @@ Default Serial Rate is 57600
 
 FAQ:
 
-1. I'm getting this error: "Connecting to programmer: .avrdude: butterfly_recv(): programmer is not responding"
-
-- Try to uninstall modem-manager from your OS. Ex. in Ubuntu do `sudo apt-get remove modemmanager`
+1. **I'm getting this error: "Connecting to programmer: .avrdude: butterfly_recv(): programmer is not responding"** : Try to uninstall modem-manager from your OS. Ex. in Ubuntu do `sudo apt-get remove modemmanager`
 
 ### Z1
 
@@ -44,13 +42,8 @@ Default Serial Rate is 115200
 
 FAQ:
 
-1. Cannot find /dev/ttyACM0
-
-- Make sure that USB cables are connected to debug board and the opal board
-
-2. Still cannot find /dev/ttyACM0
-
-- Run opal-erase-and-reset
+1. **Cannot find /dev/ttyACM0** : Make sure that USB cables are connected to debug board and the opal board
+2. **Still cannot find /dev/ttyACM0** : Run opal-erase-and-reset
 
 ### CapeFox simulator
 
