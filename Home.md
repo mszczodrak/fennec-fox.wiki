@@ -15,3 +15,6 @@ Fennec Fox is a platform for low-power wireless embedded devices requiring dynam
 Fennec Fox and Swift Fox have been tested on the following platforms:
 - TelosB ![TelosB](wiki/images/telosb_small.jpg)
 - Zolertia Z1 ![Zolertia Z1](wiki/images/zolertia_Z1_small.jpg)
+- IntelMote2 ![IntelMote2](wiki/images/intelMote_small.jpg)
+- UCProtonB ![UCProtonB](wiki/images/ucprotonb_small.jpg)
+- Opal ![Opal](wiki/images/opal_small.jpg)
