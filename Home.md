@@ -11,3 +11,5 @@ Fennec Fox is a platform for low-power wireless embedded devices requiring dynam
 9. [License](wiki/License)
 10. [Publications](wiki/Publications)
 11. [Acknowledgments](wiki/Acknowledgments)
+
+Fennec Fox and Swift Fox have been tested on the following platforms:
