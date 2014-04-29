@@ -6,11 +6,12 @@ Fennec Fox is a platform for low-power wireless embedded devices requiring dynam
 4. [Modules](wiki/Modules)   ( version  0.80.0 is [here](wiki/Modules_v0.80.0) )
 5. [Interfaces](wiki/Interfaces)  ( version  0.80.0 is [here](wiki/Interfaces_v0.80.0) )
 6. [Compiling](wiki/Compiling)
-7. [Cape Fox Simulator](wiki/Cape Fox-Simulator) ( only for version 0.80.0 )
-8. [Coding Style](wiki/Coding-Style)   ( version  0.80.0 is [here](wiki/Coding-Style_v0.80.0) )
-9. [License](wiki/License)
-10. [Publications](wiki/Publications)
-11. [Acknowledgments](wiki/Acknowledgments)
+7. [Debugging](wiki/Debugging) 
+8. [Cape Fox Simulator](wiki/Cape Fox-Simulator) ( only for version 0.80.0 )
+9. [Coding Style](wiki/Coding-Style)   ( version  0.80.0 is [here](wiki/Coding-Style_v0.80.0) )
+10. [License](wiki/License)
+11. [Publications](wiki/Publications)
+12. [Acknowledgments](wiki/Acknowledgments)
 
 Fennec Fox have been tested on the following platforms:
 - TelosB ![TelosB](wiki/images/telosb_small.jpg)
