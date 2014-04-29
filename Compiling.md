@@ -46,6 +46,11 @@ FAQ:
 2. **Still cannot find /dev/ttyACM0** : Run opal-erase-and-reset
 3. **I get this error: unable to open ftdi device: inappropriate permissions on device** : Make sure that [the udev rules are setup](Ubuntu-Udev-Rules).
 
+### TOSSIM simulator
+
+`$ fennec micaz sim`
+
+
 ### CapeFox simulator
 
 `$ fennec micaz cape`
