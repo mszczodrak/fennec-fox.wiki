@@ -6,7 +6,7 @@ Older versions are 0.90.0 from Spring 2014, and 0.80.0.
 
 1. [Intro](wiki/Intro)
 2. [Installation](wiki/Installation)
-3. [Dive Into Fennec Fox](wiki/Dive-Into-Fennec-Fox)  ( version  0.90.0 is [here](wiki/Dive-Into-Fennec-Fox_v0.90.0)  version  0.80.0 is [here](wiki/Dive-Into-Fennec-Fox_v0.80.0) )
+3. [Dive Into Fennec Fox](wiki/Dive-Into-Fennec-Fox)  ( version  0.90.0 is [here](wiki/Dive-Into-Fennec-Fox_v0.90.0) ; version  0.80.0 is [here](wiki/Dive-Into-Fennec-Fox_v0.80.0) )
 4. [Modules](wiki/Modules)   ( version  0.80.0 is [here](wiki/Modules_v0.80.0) )
 5. [Interfaces](wiki/Interfaces)  ( version  0.80.0 is [here](wiki/Interfaces_v0.80.0) )
 6. [Compiling](wiki/Compiling)
