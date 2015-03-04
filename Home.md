@@ -1,6 +1,6 @@
 Fennec Fox is a platform for low-power wireless embedded devices requiring dynamic network reconfiguration and communication service adaption. Fennec Fox provides network reconfiguration mechanism. The platform consists of a three-layer network protocol stack, where at run-time various library modules support each layer service. Fennec Fox also provides mechanisms ensuring that all nodes within a network are configured in the same way.
 
-The current version is 1.0.0 alpha.
+The current version is **1.0.0 alpha**.
 
 Older versions are 0.90.0 from Spring 2014, and 0.80.0.
 
