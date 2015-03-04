@@ -1,4 +1,4 @@
-Fennec Fox protocol stack consists of four layers: application, network, MAC and radio. Each layer runs with one or more modules implementing its layer functionality. Different modules from the same layer implement their layer's service in a different way to meet various objectives. For example, one MAC module may minimize power consumption, while another MAC may achieve high throughput. 
+Fennec Fox protocol stack consists of four layers: application, network and radio. Each layer runs with one or more modules implementing its layer functionality. Different modules from the same layer implement their layer's service in a different way to meet various objectives. 
 
 Fennec Fox has Standard Library, a set of Fennec Fox modules that are already implemented and ready to be used in a Swift Fox program. The Swift Fox compiles uses library .sfl files to find the location of the Fennec Fox modules' source code. The Fennec Fox Standard Library file is located in [src/support/sfc/fennec.sfl](https://github.com/mszczodrak/fennec-fox/blob/master/src/support/sfc/fennec.sfl) file. Let's look at one example of a Fennec Fox application module: Blink.
 
