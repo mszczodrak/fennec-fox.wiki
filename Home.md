@@ -23,3 +23,5 @@ Fennec Fox have been tested on the following platforms:
 - IntelMote2 ![IntelMote2](wiki/images/intelMote_small.jpg)
 - UCProtonB ![UCProtonB](wiki/images/ucprotonb_small.jpg)
 - Opal ![Opal](wiki/images/opal_small.jpg)
+
+Version 1.0.0 was testbed only on TelosB and Zolertia Z1, with TinyOS from January 2015.
