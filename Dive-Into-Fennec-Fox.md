@@ -6,12 +6,12 @@ This resembles a typical model of an operating system, which switches execution 
 In Fennec Fox the same set of processes executes on all the motes. These processes require communication services supporting information exchange among the motes. Processes may have different and sometimes conflicting communication requirements. For example, one process may require a duty-cycled many-to-one data
 collection, and another process may need a high-throughput one-to-one data streaming. To perform their duties, these two processes use different network and MAC protocols and sometimes different radio configurations. Because these two processes use different communication protocols, they cannot execute on the same network simultaneously. Fennec Fox solves this problem by running these processes asynchronously and reconfiguring the whole network protocol stack.
 
-Each Fennec Fox process is scheduled to execute on a dedicated four-layer protocol stack. The top layer of the protocol stack, called Application, runs the process code. For instance, a process code might
+Each Fennec Fox process is scheduled to execute on a dedicated three-layer protocol stack. The top layer of the protocol stack, called Application, runs the process code. For instance, a process code might
 periodically sample a sensor, compute the average of the last few samples, and send it across the network. The Network layer runs the network protocol (e.g. [CTP](http://dl.acm.org/citation.cfm?id=1644040) for data collection or [Trickle](http://dl.acm.org/citation.cfm?id=1364804) for data dissemination) that provides the
-communication service required by the Application layer code. The MAC layer executes one of the available MAC protocols, such as CSMA, TDMA, and their duty-cycled version. The Radio layer provides the driver code controlling a particular radio chip.
+communication service required by the Application layer code. The lowest Radio layer provides the driver code controlling a particular radio chip and since version 1.0.0 it adapts the TinyOS ActiveMessage layer.
 
-Fennec Fox processes are defined in a Swift Fox program. In the program, each process must specify the application code and list the network, MAC, and radio mechanisms that support the application's execution.
-The compiled program is installed on the WSN motes. At run-time, as Fennec Fox schedules the execution of a process across the network, it also schedules the execution of the network and MAC protocols together
+Fennec Fox processes are defined in a Swift Fox program. In the program, each process must specify the application code and list the network, and radio mechanisms that support the application's execution.
+The compiled program is installed on the WSN motes. At run-time, as Fennec Fox schedules the execution of a process across the network, it also schedules the execution of the network protocols together
 with the radio driver.
 
 So let's review basic terminology:
@@ -19,13 +19,7 @@ So let's review basic terminology:
 1. **network process** - is an application computation logic executing across the network, together with the communication logic defining how the network motes should communicate while executing a given application
 2. **network state** - is a set of network processes that are executing at a given time
 
-The following figure shows the visualization of the wireless sensor network run-time execution. 
 
-![Fennec Fox Protocol Stack](images/fennec_stack_states.png)
-
-The figure above shows a Wireless Sensor Network that has 3 states. In each state, the WSN runs only one network process. Starting from the left, in one state, the WSN runs with a process computing application _APP3_. This application's execution is supported with the _NET2_ network protocol, _MAC2_ Medium Access Control (MAC) protocol, and it uses the _RADIO1_ radio driver. All Fennec Fox modules that are running at this process are highlighted on yellow. Other modules that are not running at this state are white.
-
-At some time, as a result of some event, which for simplicity we do not specify yet, the WSN context switches from running the network process with _APP3_, to the state with another network process that executes _APP2_, supported with _NET1_, _MAC1_, and _RADIO2_ (all green color). Later on the WSN, can execute again a context switch to run a network process composed of _APP1_, _NET1_, _MAC2_ and _RADIO1_ Fennec Fox modules. From this blue state, with _APP1_, the WSN can change back to the state with the network process running with _APP2_ (green) or switch to the first state running one network process with _APP3_ (yellow). The network state transitions follows the black arrows on the figure; therefore the first (yellow) network state can only switch to the second (green) state and that state cannot switch back to the first state.
 
 Next, we will go more into details of programming Fennec Fox. First, we will use a simple example of a Wireless Sensor Network consisting of one state, running with one network process. At this moment, please make sure that you have installed:
 
@@ -48,7 +42,7 @@ state test { sensor }
 start test
 ```
 
-The code above defines one network process called _sensor_. This process consists of _telosSens_ application module and empty modules running on the network, MAC, and radio layers. The _telosSens_ module takes two parameters: the first one is the address of the mote to which the measurements should be sent to (here it is 1), and the second one is the sensors' sampling frequency (here it is 1024ms). The _sensor_ network process runs in the _test_ state, which is the initial WSN state, in which the network should start right after booting up. 
+The code above defines one network process called _sensor_. This process consists of _telosSens_ application module and empty modules running on the network and radio layers. The _telosSens_ module takes two parameters: the first one is the address of the mote to which the measurements should be sent to (here it is 1), and the second one is the sensors' sampling frequency (here it is 1024ms). The _sensor_ network process runs in the _test_ state, which is the initial WSN state, in which the network should start right after booting up. 
 
 More information about Swift Fox programs (syntax and semantics) can be found [here](https://github.com/mszczodrak/swift-fox/wiki).
 
