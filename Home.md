@@ -7,7 +7,7 @@ The current version is **1.0.0 alpha**.
 - Estimate the End of Dissemination (EED) protocol for synchronous context-switch across the network
 - and various bug fixes
 
-[Check Older Releases](wiki/Releases)
+[**_Check Older Releases_**](wiki/Releases)
 
 1. [Intro](wiki/Intro)
 2. [Installation](wiki/Installation)
