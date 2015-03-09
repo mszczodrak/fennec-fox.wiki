@@ -7,6 +7,7 @@ The current version is **1.0.0 alpha**.
 - Estimate the End of Dissemination (EED) protocol for synchronous context-switch across the network
 - and various bug fixes
 
+[All Versions](wiki/Releases)
 Older versions were: 
 * 0.90.0
 - custom version for NSF smart building climate data collection (w/o state transition support) 
