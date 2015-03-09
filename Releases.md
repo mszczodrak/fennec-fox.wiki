@@ -1,4 +1,4 @@
-3. 1.0.0 alpha
+**1.0.0 alpha**
 
 - introduces network cache, which stores Swift Fox variables that have network scope
 - Best Effort Data Synchronization (BEDS) protocol for synchronizing data across the network
@@ -6,11 +6,11 @@
 - Estimate the End of Dissemination (EED) protocol for synchronous context-switch across the network
 - and various bug fixes
  
-2. 0.90.0
+**0.90.0**
 
 - custom version for NSF smart building climate data collection (w/o state transition support) 
 
-1. 0.80.0
+**0.80.0**
 
 - first public release of Fennec Fox and Swift Fox
 - support state transition
